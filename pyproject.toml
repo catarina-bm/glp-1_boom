@@ -1,0 +1,20 @@
+[project]
+name = "glp-1-boom"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Catarina Braga", email = "catarina.bragamacedo@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+]
+
+[project.scripts]
+glp-1-boom = "glp_1_boom:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
