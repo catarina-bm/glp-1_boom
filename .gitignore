@@ -20,3 +20,6 @@ data/raw/
 
 # Windows
 Thumbs.db
+
+# Large clean data (recreated by running the cleaning notebook)
+data/clean/*.csv
