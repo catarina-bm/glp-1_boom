@@ -23,3 +23,7 @@ Thumbs.db
 
 # Large clean data (recreated by running the cleaning notebook)
 data/clean/*.csv
+
+# Small summary files for the dashboard (committed)
+!data/clean/glp1_dashboard.csv
+!data/clean/glp1_cost_forecast.csv
