@@ -12,8 +12,10 @@ __pycache__/
 .env
 .env.*
 
-# Large raw data (download instructions in the README)
-data/raw/
+# Large raw data: ignore the files, but keep the folder visible
+# (recreated by running the notebooks; download instructions in the README)
+data/raw/*
+!data/raw/.gitkeep
 
 # macOS
 .DS_Store
