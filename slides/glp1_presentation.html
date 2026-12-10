@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The GLP-1 Boom: Ozempic, Wegovy and Mounjaro in England</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tealMed: '#0d7377',
+            tealDark: '#095256',
+            slateBotanical: '#102a2e',
+            clinicalWhite: '#f3f8f7',
+            coralWarm: '#e05a47',
+            mintGlow: '#2dd4bf'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #102a2e;
+      font-family: 'DM Sans', sans-serif;
+      color: #102a2e;
+      user-select: none;
+    }
+
+    /* Slide Transition Engine */
+    .slide {
+      position: absolute;
+      inset: 0 0 64px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.45s;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.prev-exit {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.985);
+    }
+
+    /* Custom Scrollbar */
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-track { background: transparent; }
+    .slide::-webkit-scrollbar-thumb { background: rgba(13, 115, 119, 0.3); border-radius: 99px; }
+
+    /* Organic Medical Gradient Mesh Animation on Slide 1 */
+    @keyframes floatMesh1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+    }
+    @keyframes floatMesh2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-30px, 30px) scale(1.06); }
+    }
+    .mesh-blob-1 { animation: floatMesh1 11s ease-in-out infinite; }
+    .mesh-blob-2 { animation: floatMesh2 14s ease-in-out infinite; }
+
+    /* Interactive Card Micro-interactions */
+    .interactive-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -8px rgba(16, 42, 46, 0.14);
+    }
+
+    /* Animated Market Share Bar */
+    .share-bar-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Native Interactive SVG Chart Styles */
+    .chart-svg text {
+      font-family: 'JetBrains Mono', monospace;
+      user-select: none;
+    }
+    .chart-tooltip {
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    /* Editable fields */
+    [contenteditable="true"]:focus {
+      outline: 2px solid #2dd4bf;
+      border-radius: 6px;
+      user-select: text;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Main Presentation Viewport -->
+  <main id="deck-container" class="relative w-full h-full">
+
+    <!-- ==================== SLIDE 1: TITLE ==================== -->
+    <section class="slide active bg-clinicalWhite flex flex-col justify-between p-6 sm:p-10 lg:p-14" data-slide="1" data-title="Title & Overview">
+      <!-- Organic Medical Gradient Mesh -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="mesh-blob-1 absolute -top-24 -right-24 w-96 h-96 rounded-full bg-tealMed/15 blur-3xl"></div>
+        <div class="mesh-blob-2 absolute bottom-10 -left-20 w-[28rem] h-[28rem] rounded-full bg-mintGlow/20 blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] rounded-full bg-coralWarm/5 blur-3xl"></div>
+      </div>
+
+      <!-- Top Header -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 border border-tealMed/20 shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-coralWarm animate-ping"></span>
+          <span class="font-mono text-xs sm:text-sm font-bold tracking-wider text-tealMed uppercase">NHS England Prescribing &amp; Clinical Pipeline</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-slateBotanical/70 bg-white/80 px-3.5 py-1.5 rounded-full border border-slateBotanical/10">
+          <span>Use</span>
+          <kbd class="px-1.5 py-0.5 bg-clinicalWhite border border-slateBotanical/20 rounded text-slateBotanical font-bold">←</kbd>
+          <kbd class="px-1.5 py-0.5 bg-clinicalWhite border border-slateBotanical/20 rounded text-slateBotanical font-bold">→</kbd>
+          <span>or</span>
+          <kbd class="px-1.5 py-0.5 bg-clinicalWhite border border-slateBotanical/20 rounded text-slateBotanical font-bold">Space</kbd>
+          <span>to navigate</span>
+        </div>
+      </div>
+
+      <!-- Hero Grid -->
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-6">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 text-sm font-mono font-bold text-coralWarm">
+            <i class="fa-solid fa-prescription-bottle-medical"></i>
+            <span>NHS PHARMACEUTICAL ANALYTICS</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-slateBotanical leading-[1.06] tracking-tight">
+            The GLP-1 Boom: <span class="text-tealMed">Ozempic, Wegovy</span> and <span class="text-tealMed">Mounjaro</span> in England
+          </h1>
+          <p class="text-lg sm:text-xl lg:text-2xl text-slateBotanical/80 max-w-3xl leading-relaxed font-normal">
+            How fast is the market for diabetes and obesity drugs growing, and how much does it cost the NHS?
+          </p>
+        </div>
+
+        <!-- Scope Summary Card -->
+        <div class="lg:col-span-4">
+          <div class="interactive-card bg-gradient-to-br from-tealMed to-tealDark text-white rounded-3xl p-7 sm:p-8 shadow-xl border border-white/15 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold tracking-widest text-teal-200 uppercase">Study Scope</span>
+              <i class="fa-solid fa-heart-pulse text-mintGlow text-xl"></i>
+            </div>
+            <div>
+              <div class="font-display text-3xl sm:text-4xl font-bold text-white">1.9M Rows</div>
+              <p class="text-teal-100 text-sm mt-1">NHS GP prescriptions across 5 GLP-1 substances</p>
+            </div>
+            <div class="h-px bg-white/20"></div>
+            <div>
+              <div class="font-display text-3xl sm:text-4xl font-bold text-mintGlow">1,282 Trials</div>
+              <p class="text-teal-100 text-sm mt-1">Interventional GLP-1 studies since 2016</p>
+            </div>
+            <div class="pt-1 flex items-center gap-2 font-mono text-xs text-teal-100 bg-black/20 px-3.5 py-2 rounded-xl">
+              <i class="fa-regular fa-calendar"></i>
+              <span>Window: March 2025 – August 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Presenter Metadata -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-tealMed/20 pt-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-slateBotanical text-mintGlow font-display font-bold flex items-center justify-center text-lg">C</div>
+          <div>
+            <p class="font-display font-bold text-slateBotanical text-base sm:text-lg leading-tight">Catarina Braga Macedo · Data Analyst · December 2026</p>
+          </div>
+        </div>
+        <button onclick="goToSlide(1)" class="px-5 py-2.5 rounded-xl bg-slateBotanical hover:bg-tealMed text-white font-display font-bold text-sm transition flex items-center gap-2 shadow-md">
+          <span>Start Presentation</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: CONTEXT & BUSINESS PROBLEM ==================== -->
+    <section class="slide bg-clinicalWhite flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="2" data-title="Why GLP-1s Matter">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">01 · Context &amp; Stakes</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slateBotanical mt-1">Why GLP-1s matter</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-mono uppercase text-slateBotanical/60 mr-1">Audience:</span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-tealMed/10 text-tealMed font-bold text-xs sm:text-sm border border-tealMed/20">
+            <i class="fa-solid fa-hospital-user"></i> NHS Budget Managers
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slateBotanical text-mintGlow font-bold text-xs sm:text-sm">
+            <i class="fa-solid fa-briefcase-medical"></i> Pharma Commercial Teams
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 my-auto">
+        <div onclick="highlightContextCard(this)" class="context-card interactive-card cursor-pointer bg-white rounded-2xl p-6 border-2 border-tealMed/20 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-2xl font-bold text-tealMed">01</span>
+              <span class="px-2.5 py-1 rounded-lg bg-tealMed/10 text-tealMed font-mono text-xs font-bold">GLOBAL TREND</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical mb-2">Fastest-Growing Medicines</h3>
+            <p class="text-slateBotanical/80 text-sm sm:text-base leading-relaxed">
+              GLP-1 drugs (<strong>Ozempic, Wegovy, Mounjaro</strong>) are among the fastest-growing medicines in the world.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slateBotanical/10 text-xs font-mono text-tealMed flex items-center gap-1.5">
+            <i class="fa-solid fa-globe"></i> Worldwide clinical demand
+          </div>
+        </div>
+
+        <div onclick="highlightContextCard(this)" class="context-card interactive-card cursor-pointer bg-white rounded-2xl p-6 border-2 border-tealMed/20 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-2xl font-bold text-tealMed">02</span>
+              <span class="px-2.5 py-1 rounded-lg bg-tealMed/10 text-tealMed font-mono text-xs font-bold">DUAL INDICATION</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical mb-2">Diabetes to Weight Management</h3>
+            <p class="text-slateBotanical/80 text-sm sm:text-base leading-relaxed">
+              First used for <strong>type 2 diabetes</strong>, now also approved for <strong>weight management</strong>, expanding clinical reach.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slateBotanical/10 text-xs font-mono text-tealMed flex items-center gap-1.5">
+            <i class="fa-solid fa-notes-medical"></i> Expanded clinical scope
+          </div>
+        </div>
+
+        <div onclick="highlightContextCard(this)" class="context-card interactive-card cursor-pointer bg-tealMed text-white rounded-2xl p-6 border-2 border-tealMed shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-2xl font-bold text-mintGlow">03</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/15 text-white font-mono text-xs font-bold">2025 ROLLOUT</span>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2">NHS Mounjaro Rollout</h3>
+            <p class="text-teal-50 text-sm sm:text-base leading-relaxed">
+              <strong>2025:</strong> NHS starts rolling out Mounjaro for weight loss (<strong>specialists from March</strong>, <strong>GPs from June</strong>).
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/20 text-xs font-mono text-mintGlow flex items-center gap-1.5">
+            <i class="fa-solid fa-user-doctor"></i> Specialist &amp; GP rollout
+          </div>
+        </div>
+
+        <div onclick="highlightContextCard(this)" class="context-card interactive-card cursor-pointer bg-slateBotanical text-white rounded-2xl p-6 border-2 border-slateBotanical shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-2xl font-bold text-coralWarm">04</span>
+              <span class="px-2.5 py-1 rounded-lg bg-coralWarm/20 text-coralWarm font-mono text-xs font-bold">SEPT 2025 HIKE</span>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2">UK List Price Increase</h3>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              <strong>September 2025:</strong> Eli Lilly raises Mounjaro's UK list price, reshaping NHS reimbursement costs.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/15 text-xs font-mono text-coralWarm flex items-center gap-1.5">
+            <i class="fa-solid fa-sterling-sign"></i> Major price inflection
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlighted Business Problem Callout -->
+      <div class="mt-6 bg-white border-l-8 border-coralWarm rounded-2xl p-5 sm:p-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-coralWarm/15 text-coralWarm flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+          </div>
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-coralWarm">Business Problem</span>
+            <p class="text-slateBotanical font-medium text-base sm:text-lg leading-snug mt-1">
+              Fast growth puts pressure on NHS budgets. Decision-makers need to know <strong>how fast the market is growing</strong>, <strong>what is driving cost</strong>, and <strong>what comes next</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: BUSINESS QUESTIONS ==================== -->
+    <section class="slide bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="3" data-title="Business Questions">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">02 · Analytical Framework</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slateBotanical mt-1">Business questions</h2>
+      </div>
+
+      <!-- Main Spotlight Question Banner -->
+      <div class="my-5 bg-gradient-to-r from-slateBotanical via-tealDark to-tealMed text-white rounded-2xl p-6 sm:p-7 shadow-lg relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-mintGlow">
+              <i class="fa-solid fa-bullseye"></i> Main Question
+            </span>
+            <p class="font-display text-xl sm:text-2xl lg:text-3xl font-bold leading-snug">
+              How fast is the market for diabetes and obesity drugs growing, and how much does it cost the health system?
+            </p>
+          </div>
+          <span class="font-mono text-xs text-teal-100 bg-white/10 px-3 py-1.5 rounded-lg shrink-0 self-start md:self-center">
+            Click any card to focus
+          </span>
+        </div>
+      </div>
+
+      <!-- 6 Interactive Question Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-auto">
+        <div onclick="toggleQuestionFocus(this)" class="q-card interactive-card cursor-pointer bg-clinicalWhite rounded-2xl p-5 border-2 border-transparent hover:border-tealMed">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-tealMed text-white font-mono font-bold text-sm flex items-center justify-center">01</span>
+            <i class="fa-solid fa-arrow-trend-up text-tealMed text-lg"></i>
+          </div>
+          <p class="font-display font-bold text-slateBotanical text-lg leading-snug">How much have GLP-1 prescriptions and costs grown?</p>
+          <p class="q-detail hidden mt-2 text-xs font-mono text-tealMed">→ Evaluated across 18 months of NHSBSA prescribing &amp; spend</p>
+        </div>
+
+        <div onclick="toggleQuestionFocus(this)" class="q-card interactive-card cursor-pointer bg-clinicalWhite rounded-2xl p-5 border-2 border-transparent hover:border-coralWarm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-coralWarm text-white font-mono font-bold text-sm flex items-center justify-center">02</span>
+            <i class="fa-solid fa-sterling-sign text-coralWarm text-lg"></i>
+          </div>
+          <p class="font-display font-bold text-slateBotanical text-lg leading-snug">Is the cost growth driven by more patients or by higher prices?</p>
+          <p class="q-detail hidden mt-2 text-xs font-mono text-coralWarm">→ Analyzed via Sept 2025 price increase &amp; unit cost shift</p>
+        </div>
+
+        <div onclick="toggleQuestionFocus(this)" class="q-card interactive-card cursor-pointer bg-clinicalWhite rounded-2xl p-5 border-2 border-transparent hover:border-tealMed">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-tealMed text-white font-mono font-bold text-sm flex items-center justify-center">03</span>
+            <i class="fa-solid fa-chart-pie text-tealMed text-lg"></i>
+          </div>
+          <p class="font-display font-bold text-slateBotanical text-lg leading-snug">Which drugs dominate the market, and is Mounjaro taking share from Ozempic/Wegovy?</p>
+          <p class="q-detail hidden mt-2 text-xs font-mono text-tealMed">→ Tracked via monthly market share by GLP-1 substance</p>
+        </div>
+
+        <div onclick="toggleQuestionFocus(this)" class="q-card interactive-card cursor-pointer bg-clinicalWhite rounded-2xl p-5 border-2 border-transparent hover:border-tealMed">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-tealMed text-white font-mono font-bold text-sm flex items-center justify-center">04</span>
+            <i class="fa-solid fa-weight-scale text-tealMed text-lg"></i>
+          </div>
+          <p class="font-display font-bold text-slateBotanical text-lg leading-snug">Is the obesity rollout visible in the data?</p>
+          <p class="q-detail hidden mt-2 text-xs font-mono text-tealMed">→ Tested via baseline excess &amp; 2.5mg starting dose Welch t-test</p>
+        </div>
+
+        <div onclick="toggleQuestionFocus(this)" class="q-card interactive-card cursor-pointer bg-clinicalWhite rounded-2xl p-5 border-2 border-transparent hover:border-coralWarm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-coralWarm text-white font-mono font-bold text-sm flex items-center justify-center">05</span>
+            <i class="fa-solid fa-calendar-check text-coralWarm text-lg"></i>
+          </div>
+          <p class="font-display font-bold text-slateBotanical text-lg leading-snug">How much will GLP-1s cost the NHS in the next 12 months?</p>
+          <p class="q-detail hidden mt-2 text-xs font-mono text-coralWarm">→ Projected from post-Sept 2025 linear monthly cost trend</p>
+        </div>
+
+        <div onclick="toggleQuestionFocus(this)" class="q-card interactive-card cursor-pointer bg-clinicalWhite rounded-2xl p-5 border-2 border-transparent hover:border-tealMed">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-tealMed text-white font-mono font-bold text-sm flex items-center justify-center">06</span>
+            <i class="fa-solid fa-flask-vial text-tealMed text-lg"></i>
+          </div>
+          <p class="font-display font-bold text-slateBotanical text-lg leading-snug">What new competition is coming from the clinical trials pipeline?</p>
+          <p class="q-detail hidden mt-2 text-xs font-mono text-tealMed">→ Mapped across 1,282 ClinicalTrials.gov trials &amp; Phase 3 assets</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: HYPOTHESES ==================== -->
+    <section class="slide bg-clinicalWhite flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="4" data-title="Hypotheses">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">03 · Testable Claims</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slateBotanical mt-1">Hypotheses</h2>
+        </div>
+      </div>
+
+      <div class="space-y-3.5 my-auto">
+        <!-- H1 -->
+        <div onclick="toggleHypothesisCard(this)" class="hyp-card interactive-card cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border-2 border-slateBotanical/10 flex items-center gap-4">
+          <span class="font-mono text-lg font-bold px-3.5 py-1.5 rounded-xl bg-tealMed/10 text-tealMed shrink-0">H1</span>
+          <p class="text-slateBotanical font-medium text-base sm:text-lg">GLP-1 prescriptions and costs grew strongly over the 18 months.</p>
+        </div>
+
+        <!-- H2 -->
+        <div onclick="toggleHypothesisCard(this)" class="hyp-card interactive-card cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border-2 border-slateBotanical/10 flex items-center gap-4">
+          <span class="font-mono text-lg font-bold px-3.5 py-1.5 rounded-xl bg-coralWarm/15 text-coralWarm shrink-0">H2</span>
+          <p class="text-slateBotanical font-medium text-base sm:text-lg">Cost grew faster than prescriptions because of the September 2025 price increase.</p>
+        </div>
+
+        <!-- H3 -->
+        <div onclick="toggleHypothesisCard(this)" class="hyp-card interactive-card cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border-2 border-slateBotanical/10 flex items-center gap-4">
+          <span class="font-mono text-lg font-bold px-3.5 py-1.5 rounded-xl bg-tealMed/10 text-tealMed shrink-0">H3</span>
+          <p class="text-slateBotanical font-medium text-base sm:text-lg">Mounjaro (tirzepatide) is taking market share from semaglutide (Ozempic/Wegovy).</p>
+        </div>
+
+        <!-- H4 -->
+        <div onclick="toggleHypothesisCard(this)" class="hyp-card interactive-card cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border-2 border-slateBotanical/10 flex items-center gap-4">
+          <span class="font-mono text-lg font-bold px-3.5 py-1.5 rounded-xl bg-tealMed/10 text-tealMed shrink-0">H4</span>
+          <p class="text-slateBotanical font-medium text-base sm:text-lg">The obesity rollout brought in new patients, so starting doses (2.5mg) increased after the rollout. <span class="text-tealMed font-mono text-sm">(tested statistically)</span></p>
+        </div>
+
+        <!-- H5 -->
+        <div onclick="toggleHypothesisCard(this)" class="hyp-card interactive-card cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border-2 border-slateBotanical/10 flex items-center gap-4">
+          <span class="font-mono text-lg font-bold px-3.5 py-1.5 rounded-xl bg-tealMed/10 text-tealMed shrink-0">H5</span>
+          <p class="text-slateBotanical font-medium text-base sm:text-lg">The pipeline shows increasing competition, with new molecules in Phase 3.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: DATA AND METHODOLOGY ==================== -->
+    <section class="slide bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="5" data-title="Data & Approach">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">04 · Pipeline Architecture</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slateBotanical mt-1">Data and approach</h2>
+      </div>
+
+      <!-- Interactive 4-Stage Pipeline Flow Diagram: API -> Cleaning -> Analysis -> Dashboard -->
+      <div class="my-4 bg-clinicalWhite rounded-3xl p-5 sm:p-6 border border-tealMed/20">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+          <button onclick="selectPipelineStep(0)" id="pipe-btn-0" class="pipe-step w-full md:flex-1 flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-tealMed text-white font-display font-bold text-lg shadow-md transition">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span>API</span>
+          </button>
+          <i class="fa-solid fa-arrow-right text-tealMed text-xl rotate-90 md:rotate-0"></i>
+          <button onclick="selectPipelineStep(1)" id="pipe-btn-1" class="pipe-step w-full md:flex-1 flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-white text-slateBotanical border border-tealMed/25 font-display font-bold text-lg hover:border-tealMed transition">
+            <i class="fa-solid fa-broom"></i>
+            <span>Cleaning</span>
+          </button>
+          <i class="fa-solid fa-arrow-right text-tealMed text-xl rotate-90 md:rotate-0"></i>
+          <button onclick="selectPipelineStep(2)" id="pipe-btn-2" class="pipe-step w-full md:flex-1 flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-white text-slateBotanical border border-tealMed/25 font-display font-bold text-lg hover:border-tealMed transition">
+            <i class="fa-solid fa-square-root-variable"></i>
+            <span>Analysis</span>
+          </button>
+          <i class="fa-solid fa-arrow-right text-tealMed text-xl rotate-90 md:rotate-0"></i>
+          <button onclick="selectPipelineStep(3)" id="pipe-btn-3" class="pipe-step w-full md:flex-1 flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-white text-slateBotanical border border-tealMed/25 font-display font-bold text-lg hover:border-tealMed transition">
+            <i class="fa-solid fa-chart-simple"></i>
+            <span>Dashboard</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Pipeline Step Spotlight -->
+        <div id="pipe-detail-box" class="mt-4 bg-slateBotanical text-white rounded-2xl px-5 py-3.5 flex items-center justify-between gap-4 text-sm sm:text-base">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-0.5 rounded bg-mintGlow text-slateBotanical font-mono text-xs font-bold">API</span>
+            <p id="pipe-detail-text">Automated ingestion from NHSBSA Open Data API (1.9M GP rows) and ClinicalTrials.gov API (1,282 trials).</p>
+          </div>
+          <span class="hidden sm:inline font-mono text-xs text-teal-200">Click stages to inspect</span>
+        </div>
+      </div>
+
+      <!-- 3 Structured Pillars: Data, Cleaning, Tools -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 my-auto">
+        <div class="interactive-card bg-clinicalWhite rounded-2xl p-6 border border-tealMed/15">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-tealMed text-white flex items-center justify-center">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical">Data</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slateBotanical/85 leading-relaxed">
+            <li><strong class="text-slateBotanical">NHS England English Prescribing Dataset</strong> (NHSBSA open data API): every GP prescription dispensed in England. <strong>March 2025 – August 2026</strong>, <strong>1.9M rows</strong>, 5 GLP-1 substances.</li>
+            <li><strong class="text-slateBotanical">ClinicalTrials.gov API:</strong> <strong>1,282</strong> interventional GLP-1 trials since 2016.</li>
+          </ul>
+        </div>
+
+        <div class="interactive-card bg-clinicalWhite rounded-2xl p-6 border border-tealMed/15">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-coralWarm text-white flex items-center justify-center">
+              <i class="fa-solid fa-filter-circle-xmark"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical">Cleaning</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slateBotanical/85 leading-relaxed">
+            <li><i class="fa-solid fa-check text-tealMed mr-1.5"></i>Brand and indication assigned from the product name.</li>
+            <li><i class="fa-solid fa-check text-tealMed mr-1.5"></i>Unidentified practices handled.</li>
+            <li><i class="fa-solid fa-check text-tealMed mr-1.5"></i>Zero-cost row removed.</li>
+          </ul>
+        </div>
+
+        <div class="interactive-card bg-clinicalWhite rounded-2xl p-6 border border-tealMed/15">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-slateBotanical text-mintGlow flex items-center justify-center">
+              <i class="fa-brands fa-python text-lg"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical">Tools</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slateBotanical/85 leading-relaxed mb-4">
+            <strong>Python</strong> for collection, cleaning, analysis and the hypothesis test, plus a <strong>Tableau</strong> dashboard.
+          </p>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-tealMed/20 text-tealMed font-bold">pandas</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-tealMed/20 text-tealMed font-bold">matplotlib</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-tealMed/20 text-tealMed font-bold">seaborn</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-tealMed/20 text-tealMed font-bold">scipy</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slateBotanical text-mintGlow font-bold">Tableau</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: H1 BIG NUMBERS ==================== -->
+    <section class="slide bg-clinicalWhite flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="6" data-title="H1: Market Growth">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">05 · Hypothesis 1 Results</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slateBotanical mt-1">
+            +50% prescriptions, +188% cost in 18 months
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tealMed text-white font-mono text-sm font-bold shadow-md">
+          <span>✅ H1 confirmed</span>
+        </div>
+      </div>
+
+      <!-- 4 Animated Count-Up KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 my-auto py-4">
+        <div class="interactive-card bg-white rounded-3xl p-7 border border-tealMed/15 shadow-sm flex flex-col justify-between text-center">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-tealMed">Monthly Volume</span>
+          <div class="my-4">
+            <div class="font-display text-5xl sm:text-6xl font-bold text-tealMed">
+              <span class="kpi-counter" data-target="526" data-suffix="K">526K</span>
+            </div>
+            <p class="font-display font-bold text-slateBotanical text-lg mt-2">items per month</p>
+          </div>
+          <div class="bg-clinicalWhite rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-slateBotanical/80">
+            August 2026 (from 351K, <strong class="text-tealMed">+50%</strong>)
+          </div>
+        </div>
+
+        <div class="interactive-card bg-gradient-to-br from-tealMed to-tealDark text-white rounded-3xl p-7 shadow-lg flex flex-col justify-between text-center">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-teal-200">Monthly Spend</span>
+          <div class="my-4">
+            <div class="font-display text-5xl sm:text-6xl font-bold text-white">
+              <span class="kpi-counter" data-prefix="£" data-target="98" data-suffix="M">£98M</span>
+            </div>
+            <p class="font-display font-bold text-teal-100 text-lg mt-2">cost per month</p>
+          </div>
+          <div class="bg-black/20 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-mintGlow">
+            August 2026 (from £34M, <strong>+188%</strong>)
+          </div>
+        </div>
+
+        <div class="interactive-card bg-slateBotanical text-white rounded-3xl p-7 shadow-lg flex flex-col justify-between text-center">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-coralWarm">Cumulative Expenditure</span>
+          <div class="my-4">
+            <div class="font-display text-5xl sm:text-6xl font-bold text-coralWarm">
+              <span class="kpi-counter" data-prefix="£" data-target="1.26" data-decimals="2" data-suffix="B">£1.26B</span>
+            </div>
+            <p class="font-display font-bold text-white text-lg mt-2">total cost</p>
+          </div>
+          <div class="bg-white/10 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-slate-200">
+            £1.26 billion in 18 months
+          </div>
+        </div>
+
+        <div class="interactive-card bg-white rounded-3xl p-7 border border-tealMed/15 shadow-sm flex flex-col justify-between text-center">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-slateBotanical/60">Cumulative Volume</span>
+          <div class="my-4">
+            <div class="font-display text-5xl sm:text-6xl font-bold text-slateBotanical">
+              <span class="kpi-counter" data-target="8.1" data-decimals="1" data-suffix="M">8.1M</span>
+            </div>
+            <p class="font-display font-bold text-slateBotanical text-lg mt-2">prescription items</p>
+          </div>
+          <div class="bg-clinicalWhite rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-slateBotanical/80">
+            8.1M prescription items in total
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl px-6 py-4 border border-tealMed/15 flex items-center justify-between text-sm text-slateBotanical/80">
+        <span><strong class="text-slateBotanical">Key Takeaway:</strong> Expenditure grew much faster than prescription volume over the 18-month period.</span>
+        <button onclick="replayCounters(6)" class="font-mono text-xs font-bold text-tealMed hover:underline flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate-right"></i> Replay animation
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: H2 PRICE VS VOLUME ==================== -->
+    <section class="slide bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="7" data-title="H2: Price vs Volume">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-coralWarm">06 · Hypothesis 2 Results</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slateBotanical mt-1">
+            Cost grew much faster than prescriptions
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tealMed text-white font-mono text-sm font-bold shadow-sm">
+          ✅ H2 confirmed
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 my-auto items-stretch">
+        <!-- Left Insights Column -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div class="bg-slateBotanical text-white rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-coralWarm uppercase">Average Cost Per Item</span>
+              <div class="font-display text-3xl sm:text-4xl font-bold mt-1">£97 <span class="text-mintGlow">→</span> £172</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-coralWarm text-white font-mono text-sm font-bold">+77%</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="interactive-card bg-clinicalWhite rounded-xl p-4 border-l-4 border-coralWarm">
+              <p class="text-sm sm:text-base text-slateBotanical leading-snug">
+                <strong>1 September 2025:</strong> Mounjaro's UK list price increases (up to <strong>+170%</strong> for the highest doses), and NHS reimbursement prices follow.
+              </p>
+            </div>
+            <div class="interactive-card bg-clinicalWhite rounded-xl p-4 border-l-4 border-tealMed">
+              <p class="text-sm sm:text-base text-slateBotanical leading-snug">
+                <strong>September 2025:</strong> items <strong>+24%</strong>, cost <strong>+119%</strong>.
+              </p>
+            </div>
+            <div class="interactive-card bg-clinicalWhite rounded-xl p-4 border-l-4 border-slateBotanical">
+              <p class="text-sm sm:text-base text-slateBotanical leading-snug">
+                The August dip and September spike in items are likely a timing effect around the price change.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-tealMed/10 border border-tealMed/25 rounded-xl p-4 font-display font-bold text-tealDark text-base">
+            Most of the cost growth comes from price, not from more patients.
+          </div>
+        </div>
+
+        <!-- Right Interactive Native SVG Chart (Slide 7) -->
+        <div class="lg:col-span-7 flex flex-col bg-clinicalWhite border border-tealMed/20 rounded-3xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-tealMed"></span>
+              <h3 id="s7-chart-title" class="font-display text-base sm:text-lg font-bold text-slateBotanical">Combined Monthly Cost (£M) &amp; Prescriptions (K)</h3>
+            </div>
+            <div class="inline-flex rounded-xl bg-white p-1 border border-tealMed/20 text-xs font-mono font-bold">
+              <button onclick="switchSlide7Chart('combined')" id="s7-tab-combined" class="px-3 py-1 rounded-lg bg-tealMed text-white transition">Combined Cost &amp; Items</button>
+              <button onclick="switchSlide7Chart('mom')" id="s7-tab-mom" class="px-3 py-1 rounded-lg text-slateBotanical hover:bg-clinicalWhite transition">MoM Cost Growth (%)</button>
+            </div>
+          </div>
+          <div id="s7-chart-container" class="relative flex-1 w-full min-h-[300px] bg-white rounded-2xl border border-tealMed/10 p-2 flex items-center justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: H3 MARKET SHARE ==================== -->
+    <section class="slide bg-clinicalWhite flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="8" data-title="H3: Mounjaro Dominance">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">07 · Hypothesis 3 Results</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slateBotanical mt-1">
+            Mounjaro now has 2 out of 3 GLP-1 prescriptions
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tealMed text-white font-mono text-sm font-bold shadow-sm">
+          ✅ H3 confirmed
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 my-auto items-stretch">
+        <!-- Left Interactive Share Bars -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div class="interactive-card bg-tealMed text-white rounded-2xl p-5 shadow-md">
+            <div class="flex justify-between items-baseline mb-2">
+              <span class="font-display font-bold text-lg">Tirzepatide (Mounjaro)</span>
+              <span class="font-mono font-bold text-2xl text-mintGlow">48% → 65%</span>
+            </div>
+            <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden">
+              <div class="share-bar-fill h-full bg-mintGlow rounded-full" data-width="65%" style="width: 65%;"></div>
+            </div>
+            <p class="text-xs font-mono text-teal-100 mt-2">of items</p>
+          </div>
+
+          <div class="interactive-card bg-white rounded-2xl p-5 border border-tealMed/15">
+            <div class="flex justify-between items-baseline mb-2">
+              <span class="font-display font-bold text-lg text-slateBotanical">Semaglutide (Ozempic/Wegovy)</span>
+              <span class="font-mono font-bold text-2xl text-coralWarm">36% → 27%</span>
+            </div>
+            <div class="w-full h-3 bg-clinicalWhite rounded-full overflow-hidden">
+              <div class="share-bar-fill h-full bg-coralWarm rounded-full" data-width="27%" style="width: 27%;"></div>
+            </div>
+            <p class="text-xs font-mono text-slateBotanical/60 mt-2">of items</p>
+          </div>
+
+          <div class="interactive-card bg-white rounded-2xl p-5 border border-tealMed/15">
+            <div class="flex justify-between items-baseline mb-2">
+              <span class="font-display font-bold text-lg text-slateBotanical">Dulaglutide (Trulicity)</span>
+              <span class="font-mono font-bold text-2xl text-slateBotanical/70">15% → 7%</span>
+            </div>
+            <div class="w-full h-3 bg-clinicalWhite rounded-full overflow-hidden">
+              <div class="share-bar-fill h-full bg-slateBotanical/50 rounded-full" data-width="7%" style="width: 7%;"></div>
+            </div>
+            <p class="text-xs font-mono text-slateBotanical/60 mt-2">of items</p>
+          </div>
+
+          <div class="bg-slateBotanical text-white rounded-xl p-4 font-display font-bold text-base flex items-center gap-3">
+            <i class="fa-solid fa-crown text-mintGlow"></i>
+            <span>One product now dominates the market.</span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Native SVG Chart (Slide 8) -->
+        <div class="lg:col-span-7 flex flex-col bg-white border border-tealMed/20 rounded-3xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-bold text-slateBotanical">Market Share by Substance (% of Items)</h3>
+              <p class="font-mono text-[11px] text-slateBotanical/60">Click legend pills to toggle substances · Hover points for exact share</p>
+            </div>
+            <div id="s8-legend" class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold"></div>
+          </div>
+          <div id="s8-chart-container" class="relative flex-1 w-full min-h-[300px] bg-clinicalWhite/60 rounded-2xl border border-tealMed/10 p-2 flex items-center justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: H4 OBESITY ROLLOUT ==================== -->
+    <section class="slide bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="9" data-title="H4: Obesity Rollout">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">08 · Hypothesis 4 &amp; Statistical Test</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slateBotanical mt-1">
+            The weight-loss rollout shows up in the data
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tealMed text-white font-mono text-sm font-bold shadow-sm">
+          ✅ H4 confirmed
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 my-auto items-stretch">
+        <!-- Left Column: Challenge + Synchronized Evidence Tabs -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-3.5">
+          <div class="bg-amber-50 border border-amber-300/80 rounded-2xl p-3.5 flex items-start gap-3">
+            <i class="fa-solid fa-circle-info text-amber-600 text-base mt-0.5"></i>
+            <p class="text-xs sm:text-sm text-slateBotanical leading-snug">
+              <strong>Challenge:</strong> Mounjaro is the same product for diabetes and obesity. The data shows what was prescribed, not why.
+            </p>
+          </div>
+
+          <!-- Interactive 3-Tab Switcher synced with SVG Chart -->
+          <div class="flex-1 flex flex-col bg-clinicalWhite rounded-2xl p-2 border border-tealMed/20">
+            <div class="grid grid-cols-3 gap-1.5 mb-2.5">
+              <button onclick="switchEvidenceTab(1)" id="ev-tab-1" class="py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-tealMed text-white shadow-sm transition">
+                1. Baseline
+              </button>
+              <button onclick="switchEvidenceTab(2)" id="ev-tab-2" class="py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-white text-slateBotanical hover:bg-tealMed/10 transition">
+                2. 2.5mg t-test
+              </button>
+              <button onclick="switchEvidenceTab(3)" id="ev-tab-3" class="py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-white text-slateBotanical hover:bg-tealMed/10 transition">
+                3. By Dose
+              </button>
+            </div>
+
+            <!-- Tab 1 Content -->
+            <div id="ev-panel-1" class="flex-1 bg-white rounded-xl p-4 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-tealMed uppercase">Evidence 1 · Baseline</span>
+                <h3 class="font-display text-lg font-bold text-slateBotanical mt-0.5 mb-1.5">Above Pre-Rollout Level</h3>
+                <p class="text-xs sm:text-sm text-slateBotanical/85 leading-relaxed">
+                  Mounjaro items grew well above the pre-rollout level (<strong>March–May 2025</strong>).
+                </p>
+              </div>
+              <div class="mt-3 bg-coralWarm/10 rounded-xl p-3.5 border border-coralWarm/25">
+                <div class="font-display text-2xl sm:text-3xl font-bold text-coralWarm">Up to ~46%</div>
+                <p class="text-xs text-slateBotanical/85 mt-0.5">of Mounjaro items in August 2026 may be for obesity (upper bound).</p>
+              </div>
+            </div>
+
+            <!-- Tab 2 Content -->
+            <div id="ev-panel-2" class="hidden flex-1 bg-slateBotanical text-white rounded-xl p-4 flex flex-col justify-between">
+              <div class="space-y-1 text-xs font-mono">
+                <p class="text-teal-200"><strong>H0:</strong> monthly 2.5mg items after the rollout are not higher than before.</p>
+                <p class="text-mintGlow"><strong>H1:</strong> monthly 2.5mg items after the rollout are higher than before.</p>
+              </div>
+              <div class="my-2 grid grid-cols-2 gap-2.5 bg-white/10 rounded-xl p-2.5 text-center">
+                <div>
+                  <span class="text-[11px] font-mono text-slate-300">Before</span>
+                  <div class="font-display text-lg font-bold">32,819 <span class="text-xs font-normal">/mo</span></div>
+                </div>
+                <div>
+                  <span class="text-[11px] font-mono text-mintGlow">After</span>
+                  <div class="font-display text-lg font-bold text-mintGlow">36,043 <span class="text-xs font-normal">/mo</span></div>
+                </div>
+              </div>
+              <div class="bg-coralWarm/20 border border-coralWarm rounded-xl p-2.5">
+                <div class="font-mono text-xs sm:text-sm font-bold text-coralWarm">Welch t-test (one-sided): p = 0.019 &lt; 0.05 → reject H0</div>
+                <p class="text-xs text-slate-200 mt-0.5">More new patients are starting treatment after the rollout.</p>
+              </div>
+            </div>
+
+            <!-- Tab 3 Content -->
+            <div id="ev-panel-3" class="hidden flex-1 bg-white rounded-xl p-4 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-tealMed uppercase">Dose Breakdown</span>
+                <h3 class="font-display text-lg font-bold text-slateBotanical mt-0.5 mb-1.5">Expansion Across Strengths</h3>
+                <p class="text-xs sm:text-sm text-slateBotanical/85 leading-relaxed">
+                  <strong>5.0mg</strong> leads dispensing volume while higher titration strengths (<strong>7.5mg–15.0mg</strong>) grow alongside <strong>2.5mg</strong> starting doses.
+                </p>
+              </div>
+              <div class="mt-3 bg-clinicalWhite rounded-xl p-3 border border-tealMed/20 font-mono text-xs text-slateBotanical">
+                Hover chart lines to inspect monthly items by dose strength.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Synchronized Native SVG Chart (Slide 9) -->
+        <div class="lg:col-span-7 flex flex-col bg-clinicalWhite border border-tealMed/20 rounded-3xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 id="s9-chart-title" class="font-display text-base sm:text-lg font-bold text-slateBotanical">Mounjaro Items vs Pre-Rollout Baseline (Mar–May 2025)</h3>
+            <span id="s9-chart-badge" class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-coralWarm/15 text-coralWarm">Upper Bound ~46%</span>
+          </div>
+          <div id="s9-chart-container" class="relative flex-1 w-full min-h-[300px] bg-white rounded-2xl border border-tealMed/10 p-2 flex items-center justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: COST FORECAST ==================== -->
+    <section class="slide bg-clinicalWhite flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="10" data-title="12-Month Cost Forecast">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-coralWarm">09 · Forward Outlook</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slateBotanical mt-1">
+          £1.3 billion in the next 12 months
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 my-auto items-stretch">
+        <!-- Left Forecast KPIs -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div class="interactive-card bg-gradient-to-br from-coralWarm to-[#c84634] text-white rounded-3xl p-7 shadow-lg">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-orange-100">Next 12 Months</span>
+            <div class="font-display text-5xl sm:text-6xl font-bold mt-2">
+              <span class="kpi-counter" data-prefix="£" data-target="1.30" data-decimals="2" data-suffix="B">£1.30B</span>
+            </div>
+            <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-black/20 font-mono text-sm font-bold">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+26% vs. the last 12 months (£1.03 billion)</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-tealMed/15 space-y-3">
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-chart-line text-tealMed mt-1"></i>
+              <p class="text-sm sm:text-base text-slateBotanical">Linear trend using only the months after the price change (<strong>Sept 2025 – Aug 2026</strong>).</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-coins text-coralWarm mt-1"></i>
+              <p class="text-sm sm:text-base text-slateBotanical">Cost grows by about <strong>£1.6M</strong> every month.</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-slateBotanical/70 bg-white/70 rounded-xl p-3.5 border border-slateBotanical/10 leading-relaxed">
+            <i class="fa-solid fa-asterisk text-coralWarm mr-1"></i>
+            Based on list prices. It doesn't include the NHS confidential discount, future price changes or further rollout.
+          </p>
+        </div>
+
+        <!-- Right Interactive Forecast Native SVG Chart (Slide 10) -->
+        <div class="lg:col-span-7 flex flex-col bg-white border border-tealMed/20 rounded-3xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-bold text-slateBotanical">Post-Hike Trend &amp; 12-Month Cost Forecast (£M)</h3>
+              <p class="font-mono text-[11px] text-slateBotanical/60">Sep 2025 – Aug 2026 (£1.03B) → Sep 2026 – Aug 2027 (£1.30B, +£1.6M/mo)</p>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-[11px] font-bold">
+              <span class="inline-flex items-center gap-1.5 text-tealMed"><span class="w-2.5 h-2.5 rounded-full bg-tealMed"></span>Actuals</span>
+              <span class="inline-flex items-center gap-1.5 text-coralWarm"><span class="w-2.5 h-2.5 rounded-full bg-coralWarm"></span>Forecast</span>
+            </div>
+          </div>
+          <div id="s10-chart-container" class="relative flex-1 w-full min-h-[300px] bg-clinicalWhite/60 rounded-2xl border border-tealMed/10 p-2 flex items-center justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: H5 CLINICAL PIPELINE ==================== -->
+    <section class="slide bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="11" data-title="H5: Clinical Pipeline">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">10 · Hypothesis 5 Results</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slateBotanical mt-1">
+            The pipeline: new GLP-1s are on the way
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tealMed text-white font-mono text-sm font-bold shadow-sm">
+          ✅ H5 confirmed
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 my-auto items-stretch">
+        <!-- Left Pipeline Stats & Interactive Sponsor Table -->
+        <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-clinicalWhite rounded-2xl p-4 border border-tealMed/15">
+              <div class="font-display text-3xl font-bold text-slateBotanical">1,282</div>
+              <p class="text-xs sm:text-sm text-slateBotanical/80 mt-0.5">GLP-1 trials since 2016; new trials per year more than tripled (<strong>2022 → 2026</strong>)</p>
+            </div>
+            <div class="bg-slateBotanical text-white rounded-2xl p-4">
+              <div class="font-display text-3xl font-bold text-mintGlow">40 Active</div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Phase 3 trials for new molecules</p>
+            </div>
+          </div>
+
+          <!-- Sponsor Table -->
+          <div class="bg-clinicalWhite rounded-2xl overflow-hidden border border-tealMed/20 shadow-sm">
+            <table class="w-full text-left border-collapse text-sm sm:text-base">
+              <thead>
+                <tr class="bg-slateBotanical text-white font-display text-xs uppercase tracking-wider">
+                  <th class="py-3 px-4">Sponsor</th>
+                  <th class="py-3 px-3 text-center">Phase 3 trials</th>
+                  <th class="py-3 px-4">Molecules</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-tealMed/15">
+                <tr onclick="highlightSponsorRow(this)" class="sponsor-row cursor-pointer hover:bg-tealMed/10 transition bg-white">
+                  <td class="py-3 px-4 font-bold text-slateBotanical">Eli Lilly</td>
+                  <td class="py-3 px-3 text-center font-mono font-bold text-tealMed">23</td>
+                  <td class="py-3 px-4 text-slateBotanical/90"><span class="px-2 py-0.5 rounded bg-coralWarm/15 text-coralWarm font-bold text-xs mr-1">ORAL PILL</span>orforglipron, retatrutide</td>
+                </tr>
+                <tr onclick="highlightSponsorRow(this)" class="sponsor-row cursor-pointer hover:bg-tealMed/10 transition bg-white">
+                  <td class="py-3 px-4 font-bold text-slateBotanical">Novo Nordisk</td>
+                  <td class="py-3 px-3 text-center font-mono font-bold text-tealMed">9</td>
+                  <td class="py-3 px-4 text-slateBotanical/90">cagrilintide</td>
+                </tr>
+                <tr onclick="highlightSponsorRow(this)" class="sponsor-row cursor-pointer hover:bg-tealMed/10 transition bg-white">
+                  <td class="py-3 px-4 font-bold text-slateBotanical">Boehringer Ingelheim</td>
+                  <td class="py-3 px-3 text-center font-mono font-bold text-tealMed">4</td>
+                  <td class="py-3 px-4 text-slateBotanical/90">survodutide</td>
+                </tr>
+                <tr onclick="highlightSponsorRow(this)" class="sponsor-row cursor-pointer hover:bg-tealMed/10 transition bg-white">
+                  <td class="py-3 px-4 font-bold text-slateBotanical">Chinese sponsors</td>
+                  <td class="py-3 px-3 text-center font-mono font-bold text-tealMed">4</td>
+                  <td class="py-3 px-4 text-slateBotanical/90">mazdutide, ecnoglutide</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right Interactive Pipeline Bar SVG Chart (Slide 11) -->
+        <div class="lg:col-span-6 flex flex-col bg-clinicalWhite border border-tealMed/20 rounded-3xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-bold text-slateBotanical">GLP-1 Trials Started per Year (2016–2026)</h3>
+              <p class="font-mono text-[11px] text-slateBotanical/60">ClinicalTrials.gov interventional studies (n = 1,282)</p>
+            </div>
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-coralWarm text-white">&gt;3× since 2022</span>
+          </div>
+          <div id="s11-chart-container" class="relative flex-1 w-full min-h-[300px] bg-white rounded-2xl border border-tealMed/10 p-2 flex items-center justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: RECOMMENDATIONS ==================== -->
+    <section class="slide bg-clinicalWhite flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="12" data-title="Business Recommendations">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">11 · Strategic Action Plan</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slateBotanical mt-1">Business recommendations</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
+        <!-- Rec 1 -->
+        <div onclick="toggleRecCard(this)" class="rec-card interactive-card cursor-pointer bg-white rounded-3xl p-6 sm:p-7 border-2 border-transparent hover:border-tealMed shadow-sm flex gap-5">
+          <div class="w-12 h-12 rounded-2xl bg-tealMed text-white font-mono font-bold text-lg flex items-center justify-center shrink-0">01</div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical mb-2">Budget for price, not only for patients</h3>
+            <p class="text-slateBotanical/80 text-sm sm:text-base leading-relaxed">
+              Plan for <strong>~£1.3bn</strong> in the next 12 months, and track <strong>cost per item</strong>, not just prescription volume.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rec 2 -->
+        <div onclick="toggleRecCard(this)" class="rec-card interactive-card cursor-pointer bg-white rounded-3xl p-6 sm:p-7 border-2 border-transparent hover:border-slateBotanical shadow-sm flex gap-5">
+          <div class="w-12 h-12 rounded-2xl bg-slateBotanical text-mintGlow font-mono font-bold text-lg flex items-center justify-center shrink-0">02</div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical mb-2">Reduce dependence on one product</h3>
+            <p class="text-slateBotanical/80 text-sm sm:text-base leading-relaxed">
+              With <strong>Mounjaro at 65%</strong> of the market, the NHS is exposed to one company's pricing. Include price agreements and switching options in procurement.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rec 3 -->
+        <div onclick="toggleRecCard(this)" class="rec-card interactive-card cursor-pointer bg-white rounded-3xl p-6 sm:p-7 border-2 border-transparent hover:border-coralWarm shadow-sm flex gap-5">
+          <div class="w-12 h-12 rounded-2xl bg-coralWarm text-white font-mono font-bold text-lg flex items-center justify-center shrink-0">03</div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical mb-2">Record why GLP-1s are prescribed</h3>
+            <p class="text-slateBotanical/80 text-sm sm:text-base leading-relaxed">
+              Adding the indication (<strong>diabetes vs. obesity</strong>) would show the real cost of the obesity programme.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rec 4 -->
+        <div onclick="toggleRecCard(this)" class="rec-card interactive-card cursor-pointer bg-white rounded-3xl p-6 sm:p-7 border-2 border-transparent hover:border-tealMed shadow-sm flex gap-5">
+          <div class="w-12 h-12 rounded-2xl bg-tealMed text-white font-mono font-bold text-lg flex items-center justify-center shrink-0">04</div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-slateBotanical mb-2">Use new competition to negotiate</h3>
+            <p class="text-slateBotanical/80 text-sm sm:text-base leading-relaxed">
+              New molecules, including <strong>oral pills</strong>, are in Phase 3, which gives more negotiating power in the coming years.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: LIMITATIONS & NEXT STEPS ==================== -->
+    <section class="slide bg-white flex flex-col justify-between p-6 sm:p-10 lg:p-12" data-slide="13" data-title="Limitations & Next Steps">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-tealMed">12 · Rigor &amp; Roadmap</span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slateBotanical mt-1">
+            What the data can't tell us yet, and how to improve it
+          </h2>
+        </div>
+        <!-- View Filter -->
+        <div class="inline-flex rounded-xl bg-clinicalWhite p-1 border border-tealMed/20 text-xs font-mono font-bold">
+          <button onclick="filterSlide13('both')" id="s13-btn-both" class="px-3 py-1.5 rounded-lg bg-tealMed text-white transition">Split View</button>
+          <button onclick="filterSlide13('limits')" id="s13-btn-limits" class="px-3 py-1.5 rounded-lg text-slateBotanical hover:bg-white transition">Limitations (7)</button>
+          <button onclick="filterSlide13('next')" id="s13-btn-next" class="px-3 py-1.5 rounded-lg text-slateBotanical hover:bg-white transition">Next Steps (6)</button>
+        </div>
+      </div>
+
+      <div id="s13-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-auto items-stretch">
+        <!-- Limitations Table (7 rows) -->
+        <div id="s13-limits-col" class="lg:col-span-7 bg-clinicalWhite rounded-2xl p-5 border border-tealMed/15 flex flex-col justify-between">
+          <h3 class="font-display text-lg font-bold text-slateBotanical mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-coralWarm"></i>
+            <span>Limitations</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b-2 border-tealMed/30 text-slateBotanical font-display">
+                  <th class="py-1.5 pr-3">Limitation</th>
+                  <th class="py-1.5">Impact on the results</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-tealMed/10 text-slateBotanical/90">
+                <tr class="hover:bg-white transition">
+                  <td class="py-2 pr-3 font-bold text-slateBotanical">Primary care only</td>
+                  <td class="py-2">No hospital, specialist or private (online pharmacy) prescriptions → real market &gt; <strong>£1.26bn</strong></td>
+                </tr>
+                <tr class="hover:bg-white transition">
+                  <td class="py-2 pr-3 font-bold text-slateBotanical">List prices</td>
+                  <td class="py-2">NHS has a confidential discount with Eli Lilly → real cost to NHS is likely lower</td>
+                </tr>
+                <tr class="hover:bg-white transition">
+                  <td class="py-2 pr-3 font-bold text-slateBotanical">No indication in data</td>
+                  <td class="py-2">Mounjaro is identical for diabetes &amp; obesity → <strong>~46%</strong> obesity share is an upper-bound estimate</td>
+                </tr>
+                <tr class="hover:bg-white transition">
+                  <td class="py-2 pr-3 font-bold text-slateBotanical">Short pre-rollout period</td>
+                  <td class="py-2">Data starts March 2025 (3-month baseline) → baseline &amp; t-test rely on small "before" sample</td>
+                </tr>
+                <tr class="hover:bg-white transition">
+                  <td class="py-2 pr-3 font-bold text-slateBotanical">Simple linear forecast</td>
+                  <td class="py-2">Based on 12m post-hike → excludes future price changes, rollout expansion, or new rivals</td>
+                </tr>
+                <tr class="hover:bg-white transition">
+                  <td class="py-2 pr-3 font-bold text-slateBotanical">Regional totals, not rates</td>
+                  <td class="py-2">ICBs compared by total items → large ICBs look bigger simply due to population size</td>
+                </tr>
+                <tr class="hover:bg-white transition">
+                  <td class="py-2 pr-3 font-bold text-slateBotanical">Pipeline ≠ market</td>
+                  <td class="py-2">Phase 3 trial doesn't guarantee approval → timing of new competition is uncertain</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Next Steps (6 items) -->
+        <div id="s13-next-col" class="lg:col-span-5 bg-slateBotanical text-white rounded-2xl p-5 flex flex-col justify-between">
+          <h3 class="font-display text-lg font-bold text-mintGlow mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-forward-step"></i>
+            <span>Next Steps</span>
+          </h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 leading-snug">
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono font-bold text-mintGlow">01</span>
+              <span><strong class="text-white">Compare regions fairly:</strong> add patients registered per GP practice to calculate items &amp; cost per 1,000 patients.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono font-bold text-mintGlow">02</span>
+              <span><strong class="text-white">Compare prescribing with need:</strong> add diabetes &amp; obesity prevalence (QOF data) across ICBs.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono font-bold text-mintGlow">03</span>
+              <span><strong class="text-white">Better estimate obesity use:</strong> follow 2.5mg starting doses &amp; dose increases over time.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono font-bold text-mintGlow">04</span>
+              <span><strong class="text-white">Scenario forecast:</strong> best, base, and worst case (price cut, wider GP rollout, new competitors).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono font-bold text-mintGlow">05</span>
+              <span><strong class="text-white">Monitor the pipeline:</strong> track Phase 3 results &amp; approvals, starting with <strong>orforglipron</strong> (oral).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono font-bold text-mintGlow">06</span>
+              <span><strong class="text-white">Keep it updated:</strong> rerun notebooks &amp; dashboard monthly on new NHS data releases.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: CLOSING & Q&A ==================== -->
+    <section class="slide bg-slateBotanical text-white flex flex-col justify-center items-center text-center p-6 sm:p-12" data-slide="14" data-title="Thank You & Q&A">
+      <!-- Subtle glow -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="mesh-blob-1 absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-tealMed/25 blur-3xl"></div>
+        <div class="mesh-blob-2 absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-mintGlow/10 blur-3xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-2xl w-full space-y-6">
+        <span class="inline-block font-mono text-sm font-bold tracking-[0.2em] uppercase text-mintGlow">Thank You</span>
+        <h1 class="font-display text-5xl sm:text-7xl font-bold tracking-tight text-white">Any questions?</h1>
+        <div class="w-20 h-1.5 bg-coralWarm rounded-full mx-auto"></div>
+
+        <div class="pt-2">
+          <p class="font-display text-2xl font-bold text-clinicalWhite">Catarina Braga Macedo · Data Analyst · December 2026</p>
+        </div>
+
+        <!-- Interactive Editable GitHub Repository Link Card -->
+        <div class="mt-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 text-left w-full sm:w-auto">
+            <div class="w-11 h-11 rounded-xl bg-coralWarm text-white flex items-center justify-center text-xl shrink-0">
+              <i class="fa-brands fa-github"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="block font-mono text-[11px] uppercase tracking-wider text-teal-200">GitHub Repository (Click text to edit URL)</span>
+              <span id="repo-url-text" contenteditable="true" class="font-mono text-sm sm:text-base text-mintGlow font-bold break-all">https://github.com/catarina-bm/glp-1_boom</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="copyRepoUrl()" class="px-3.5 py-2 rounded-xl bg-tealMed hover:bg-tealDark text-white font-mono text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy</span>
+            </button>
+            <button onclick="openRepoUrl()" class="px-3.5 py-2 rounded-xl bg-white text-slateBotanical hover:bg-mintGlow font-mono text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>Open</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM PRESENTATION CONTROL BAR ==================== -->
+  <footer class="fixed bottom-0 inset-x-0 h-16 bg-slateBotanical/95 backdrop-blur-md border-t border-white/10 text-white px-4 sm:px-6 flex items-center justify-between gap-4 z-40">
+    <!-- Left: Slide Counter & Title -->
+    <div class="flex items-center gap-3 min-w-0">
+      <button onclick="toggleOverviewModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-tealMed text-mintGlow hover:text-white font-mono text-xs sm:text-sm font-bold transition flex items-center gap-2" title="Slide Overview Grid (G)">
+        <i class="fa-solid fa-grip"></i>
+        <span id="slide-counter">01 / 14</span>
+      </button>
+      <span id="current-slide-title" class="hidden md:inline-block font-display text-sm font-bold text-slate-200 truncate max-w-[240px]">
+        Title &amp; Overview
+      </span>
+    </div>
+
+    <!-- Center: Clickable Progress Bar -->
+    <div class="flex-1 max-w-md flex items-center gap-3">
+      <div id="progress-track" onclick="scrubProgress(event)" class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden cursor-pointer relative group" title="Click anywhere on bar to jump">
+        <div id="progress-fill" class="h-full bg-gradient-to-r from-tealMed to-mintGlow rounded-full transition-all duration-300" style="width: 7.14%;"></div>
+      </div>
+    </div>
+
+    <!-- Right: Navigation Buttons -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button onclick="prevSlide()" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-tealMed text-white flex items-center justify-center transition" title="Previous Slide (Left Arrow)">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button onclick="nextSlide()" class="w-9 h-9 rounded-lg bg-tealMed hover:bg-mintGlow hover:text-slateBotanical text-white flex items-center justify-center transition font-bold" title="Next Slide (Right Arrow / Space)">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <button onclick="toggleFullscreen()" class="hidden sm:flex w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 items-center justify-center transition" title="Toggle Fullscreen (F)">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE OVERVIEW GRID MODAL ==================== -->
+  <div id="overview-modal" class="hidden fixed inset-0 bg-slateBotanical/95 backdrop-blur-lg z-50 p-6 sm:p-10 overflow-y-auto">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/15">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-mintGlow">Navigator</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">All 14 Slides Overview</h2>
+        </div>
+        <button onclick="toggleOverviewModal()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-coralWarm text-white flex items-center justify-center text-lg transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed top-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-slateBotanical text-white border border-mintGlow/40 px-4 py-2.5 rounded-xl shadow-xl font-mono text-xs flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-mintGlow"></i>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+
+    // Build Overview Modal Cards
+    const overviewGrid = document.getElementById('overview-grid');
+    slides.forEach((slide, idx) => {
+      const title = slide.dataset.title || `Slide ${idx + 1}`;
+      const card = document.createElement('button');
+      card.className = 'text-left bg-white/10 hover:bg-tealMed border border-white/15 rounded-2xl p-4 transition flex flex-col justify-between gap-3 group';
+      card.innerHTML = `
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-black/30 text-mintGlow">SLIDE ${String(idx + 1).padStart(2, '0')}</span>
+        </div>
+        <div class="font-display font-bold text-white text-base leading-snug">${title}</div>
+      `;
+      card.onclick = () => {
+        goToSlide(idx);
+        toggleOverviewModal();
+      };
+      overviewGrid.appendChild(card);
+    });
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'prev-exit');
+        if (i < index) s.classList.add('prev-exit');
+      });
+
+      currentIndex = index;
+      const activeSlide = slides[currentIndex];
+      activeSlide.classList.add('active');
+      activeSlide.scrollTop = 0;
+
+      // Update Footer UI
+      document.getElementById('slide-counter').textContent =
+        `${String(currentIndex + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      document.getElementById('current-slide-title').textContent = activeSlide.dataset.title || '';
+      document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+
+      // Trigger KPI counters if present
+      replayCounters(currentIndex + 1);
+    }
+
+    function nextSlide() {
+      if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) goToSlide(currentIndex - 1);
+    }
+
+    function scrubProgress(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const targetIdx = Math.min(totalSlides - 1, Math.floor(ratio * totalSlides));
+      goToSlide(targetIdx);
+    }
+
+    function toggleOverviewModal() {
+      document.getElementById('overview-modal').classList.toggle('hidden');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Keyboard Controls
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.isContentEditable) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key.toLowerCase() === 'g' || e.key === 'Escape') {
+        const modal = document.getElementById('overview-modal');
+        if (e.key === 'Escape' && modal.classList.contains('hidden')) return;
+        toggleOverviewModal();
+      }
+    });
+
+    // Animated KPI Count-up
+    function replayCounters(slideNum) {
+      const slideEl = document.querySelector(`.slide[data-slide="${slideNum}"]`);
+      if (!slideEl) return;
+      const counters = slideEl.querySelectorAll('.kpi-counter');
+      counters.forEach((el) => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const duration = 900;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = (target * eased).toFixed(decimals);
+          el.textContent = `${prefix}${current}${suffix}`;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // Slide 2 Context Card Highlight
+    function highlightContextCard(el) {
+      document.querySelectorAll('.context-card').forEach(c => c.classList.remove('ring-4', 'ring-coralWarm'));
+      el.classList.add('ring-4', 'ring-coralWarm');
+    }
+
+    // Slide 3 Question Card Expand
+    function toggleQuestionFocus(el) {
+      const detail = el.querySelector('.q-detail');
+      detail.classList.toggle('hidden');
+      el.classList.toggle('ring-2');
+      el.classList.toggle('ring-tealMed');
+    }
+
+    // Slide 4 Hypothesis Card Subtle Selection Highlight
+    function toggleHypothesisCard(card) {
+      card.classList.toggle('ring-2');
+      card.classList.toggle('ring-tealMed');
+    }
+
+    // Slide 5 Interactive Pipeline Explorer
+    const pipelineStages = [
+      {
+        badge: 'API',
+        text: 'Automated ingestion from NHSBSA Open Data API (1.9M GP rows) and ClinicalTrials.gov API (1,282 trials).'
+      },
+      {
+        badge: 'Cleaning',
+        text: 'Brand and indication assigned from the product name; unidentified practices handled; zero-cost row removed.'
+      },
+      {
+        badge: 'Analysis',
+        text: 'Python (pandas, matplotlib, seaborn, scipy) for growth analysis, Welch one-sided t-test (p = 0.019), and 12-month forecast.'
+      },
+      {
+        badge: 'Dashboard',
+        text: 'Tableau dashboard presenting prescribing volume, NHS spend, market share, and pipeline trends.'
+      }
+    ];
+
+    function selectPipelineStep(idx) {
+      document.querySelectorAll('.pipe-step').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'pipe-step w-full md:flex-1 flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-tealMed text-white font-display font-bold text-lg shadow-md transition';
+        } else {
+          btn.className = 'pipe-step w-full md:flex-1 flex items-center justify-center gap-3 px-5 py-4 rounded-2xl bg-white text-slateBotanical border border-tealMed/25 font-display font-bold text-lg hover:border-tealMed transition';
+        }
+      });
+      const box = document.getElementById('pipe-detail-box');
+      box.querySelector('span').textContent = pipelineStages[idx].badge;
+      document.getElementById('pipe-detail-text').textContent = pipelineStages[idx].text;
+    }
+
+    // Slide 11 Sponsor Row Highlight
+    function highlightSponsorRow(row) {
+      document.querySelectorAll('.sponsor-row').forEach(r => r.classList.remove('bg-tealMed/15'));
+      row.classList.add('bg-tealMed/15');
+    }
+
+    // Slide 12 Recommendation Card Highlight
+    function toggleRecCard(card) {
+      card.classList.toggle('ring-2');
+      card.classList.toggle('ring-tealMed');
+    }
+
+    // Slide 13 Filter View
+    function filterSlide13(mode) {
+      const limitsCol = document.getElementById('s13-limits-col');
+      const nextCol = document.getElementById('s13-next-col');
+      const buttons = ['both', 'limits', 'next'];
+      buttons.forEach(b => {
+        const btn = document.getElementById(`s13-btn-${b}`);
+        btn.className = b === mode
+          ? 'px-3 py-1.5 rounded-lg bg-tealMed text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-slateBotanical hover:bg-white transition';
+      });
+
+      if (mode === 'both') {
+        limitsCol.className = 'lg:col-span-7 bg-clinicalWhite rounded-2xl p-5 border border-tealMed/15 flex flex-col justify-between';
+        nextCol.className = 'lg:col-span-5 bg-slateBotanical text-white rounded-2xl p-5 flex flex-col justify-between';
+      } else if (mode === 'limits') {
+        limitsCol.className = 'lg:col-span-12 bg-clinicalWhite rounded-2xl p-6 border border-tealMed/15 flex flex-col justify-between';
+        nextCol.className = 'hidden';
+      } else {
+        limitsCol.className = 'hidden';
+        nextCol.className = 'lg:col-span-12 bg-slateBotanical text-white rounded-2xl p-6 flex flex-col justify-between';
+      }
+    }
+
+    // =========================================================================
+    // NATIVE INTERACTIVE SVG CHARTS ENGINE (SLIDES 7, 8, 9, 10, 11)
+    // =========================================================================
+    const MONTHS_18 = [
+      'Mar 25', 'Apr 25', 'May 25', 'Jun 25', 'Jul 25', 'Aug 25',
+      'Sep 25', 'Oct 25', 'Nov 25', 'Dec 25', 'Jan 26', 'Feb 26',
+      'Mar 26', 'Apr 26', 'May 26', 'Jun 26', 'Jul 26', 'Aug 26'
+    ];
+    const MONTHS_SHORT = [
+      'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug',
+      'Sep', 'Oct', 'Nov', 'Dec', 'Jan 26', 'Feb',
+      'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'
+    ];
+
+    function attachChartTooltip(container) {
+      let tip = container.querySelector('.chart-tooltip');
+      if (!tip) {
+        tip = document.createElement('div');
+        tip.className = 'chart-tooltip opacity-0 absolute z-30 bg-slateBotanical/95 text-white px-3 py-2 rounded-xl shadow-lg border border-mintGlow/30 text-xs font-mono whitespace-nowrap';
+        container.appendChild(tip);
+      }
+      return tip;
+    }
+
+    function positionTooltip(container, tip, clientX, clientY, html) {
+      const rect = container.getBoundingClientRect();
+      tip.innerHTML = html;
+      tip.classList.remove('opacity-0');
+      const tipW = tip.offsetWidth || 160;
+      const tipH = tip.offsetHeight || 54;
+      let left = clientX - rect.left + 14;
+      let top = clientY - rect.top - tipH - 10;
+      if (left + tipW > rect.width - 8) left = clientX - rect.left - tipW - 14;
+      if (top < 8) top = clientY - rect.top + 14;
+      tip.style.left = `${Math.max(8, left)}px`;
+      tip.style.top = `${Math.max(8, top)}px`;
+    }
+
+    // SLIDE 7 CHARTS: Dual-Axis Cost & Items OR MoM Cost Growth (%)
+    const S7_COST = [34.0, 35.4, 38.4, 38.6, 42.5, 36.7, 80.5, 79.1, 74.8, 83.4, 82.6, 76.7, 86.7, 86.9, 87.9, 95.0, 102.2, 98.0];
+    const S7_ITEMS = [351, 364, 392, 394, 432, 378, 467, 463, 432, 480, 471, 435, 489, 491, 493, 529, 567, 526];
+    const S7_MOM = [4.1, 8.5, 0.5, 10.1, -13.6, 119.3, -1.7, -5.4, 11.5, -1.0, -7.1, 13.0, 0.2, 1.2, 8.1, 7.6, -4.1];
+
+    function switchSlide7Chart(mode) {
+      const btnComb = document.getElementById('s7-tab-combined');
+      const btnMom = document.getElementById('s7-tab-mom');
+      const title = document.getElementById('s7-chart-title');
+      if (mode === 'combined') {
+        btnComb.className = 'px-3 py-1 rounded-lg bg-tealMed text-white transition';
+        btnMom.className = 'px-3 py-1 rounded-lg text-slateBotanical hover:bg-clinicalWhite transition';
+        title.textContent = 'Combined Monthly Cost (£M) & Prescriptions (K)';
+        renderSlide7Combined();
+      } else {
+        btnMom.className = 'px-3 py-1 rounded-lg bg-coralWarm text-white transition';
+        btnComb.className = 'px-3 py-1 rounded-lg text-slateBotanical hover:bg-clinicalWhite transition';
+        title.textContent = 'Month-on-Month Growth in GLP-1 Cost (%)';
+        renderSlide7MoM();
+      }
+    }
+
+    function renderSlide7Combined() {
+      const container = document.getElementById('s7-chart-container');
+      const W = 640, H = 330;
+      const pad = { top: 28, right: 56, bottom: 42, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const xScale = (i) => pad.left + (i / (MONTHS_18.length - 1)) * plotW;
+      const yItems = (v) => pad.top + plotH - ((v - 320) / (600 - 320)) * plotH;
+      const yCost = (v) => pad.top + plotH - ((v - 25) / (110 - 25)) * plotH;
+
+      const itemsPts = S7_ITEMS.map((v, i) => `${xScale(i).toFixed(1)},${yItems(v).toFixed(1)}`).join(' ');
+      const costPts = S7_COST.map((v, i) => `${xScale(i).toFixed(1)},${yCost(v).toFixed(1)}`).join(' ');
+      const costArea = `${xScale(0).toFixed(1)},${pad.top + plotH} ${costPts} ${xScale(17).toFixed(1)},${pad.top + plotH}`;
+
+      const sepX = xScale(6).toFixed(1);
+
+      let gridSvg = '';
+      [350, 425, 500, 575].forEach(val => {
+        const y = yItems(val).toFixed(1);
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+                    <text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#0d7377" font-size="10" font-weight="700">${val}K</text>`;
+      });
+      [30, 55, 80, 105].forEach(val => {
+        const y = yCost(val).toFixed(1);
+        gridSvg += `<text x="${W - pad.right + 8}" y="${Number(y) + 4}" text-anchor="start" fill="#e05a47" font-size="10" font-weight="700">£${val}M</text>`;
+      });
+
+      let xLabels = '';
+      MONTHS_SHORT.forEach((m, i) => {
+        if (i % 2 === 0 || i === 17) {
+          xLabels += `<text x="${xScale(i).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#476066" font-size="10">${m}</text>`;
+        }
+      });
+
+      let hoverCols = '';
+      const colW = plotW / 17;
+      MONTHS_18.forEach((m, i) => {
+        const cx = xScale(i).toFixed(1);
+        const cyI = yItems(S7_ITEMS[i]).toFixed(1);
+        const cyC = yCost(S7_COST[i]).toFixed(1);
+        hoverCols += `
+          <circle cx="${cx}" cy="${cyI}" r="4" fill="#0d7377" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="${cx}" cy="${cyC}" r="4.5" fill="#e05a47" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="${Number(cx) - colW / 2}" y="${pad.top}" width="${colW}" height="${plotH}" fill="transparent" class="cursor-crosshair" data-idx="${i}"/>
+        `;
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="chart-svg w-full h-full">
+          <defs>
+            <linearGradient id="s7CostGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e05a47" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#e05a47" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          ${gridSvg}
+          ${xLabels}
+          <polygon points="${costArea}" fill="url(#s7CostGrad)"/>
+          <line x1="${sepX}" y1="${pad.top}" x2="${sepX}" y2="${pad.top + plotH}" stroke="#102a2e" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <rect x="${Number(sepX) + 6}" y="${pad.top + 6}" width="218" height="24" rx="6" fill="#102a2e"/>
+          <text x="${Number(sepX) + 14}" y="${pad.top + 21}" fill="#2dd4bf" font-size="10" font-weight="700">Sep 2025: Cost +119% vs Items +24%</text>
+          <polyline fill="none" stroke="#0d7377" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${itemsPts}"/>
+          <polyline fill="none" stroke="#e05a47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="${costPts}"/>
+          <line id="s7-crosshair" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#0d7377" stroke-width="1" stroke-dasharray="2,2" opacity="0"/>
+          ${hoverCols}
+          <text x="${pad.left}" y="15" fill="#0d7377" font-size="10" font-weight="700">● Prescriptions (K)</text>
+          <text x="${pad.left + 135}" y="15" fill="#e05a47" font-size="10" font-weight="700">● Total NHS Cost (£M)</text>
+        </svg>
+      `;
+
+      const tip = attachChartTooltip(container);
+      const crosshair = container.querySelector('#s7-crosshair');
+      container.querySelectorAll('rect[data-idx]').forEach(r => {
+        r.addEventListener('mousemove', (e) => {
+          const idx = Number(r.dataset.idx);
+          const avgCost = ((S7_COST[idx] * 1000) / S7_ITEMS[idx]).toFixed(0);
+          crosshair.setAttribute('x1', xScale(idx));
+          crosshair.setAttribute('x2', xScale(idx));
+          crosshair.setAttribute('opacity', '0.7');
+          positionTooltip(container, tip, e.clientX, e.clientY, `
+            <div class="font-bold text-mintGlow mb-1">${MONTHS_18[idx]}</div>
+            <div>Cost: <span class="text-coralWarm font-bold">£${S7_COST[idx].toFixed(1)}M</span></div>
+            <div>Items: <span class="text-teal-200 font-bold">${S7_ITEMS[idx]}K</span></div>
+            <div class="text-slate-300 border-t border-white/15 mt-1 pt-1">Avg/item: £${avgCost}</div>
+          `);
+        });
+        r.addEventListener('mouseleave', () => {
+          tip.classList.add('opacity-0');
+          crosshair.setAttribute('opacity', '0');
+        });
+      });
+    }
+
+    function renderSlide7MoM() {
+      const container = document.getElementById('s7-chart-container');
+      const W = 640, H = 330;
+      const pad = { top: 28, right: 24, bottom: 42, left: 48 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const yScale = (v) => pad.top + plotH - ((v - (-25)) / (130 - (-25))) * plotH;
+      const zeroY = yScale(0);
+      const barStep = plotW / S7_MOM.length;
+      const barW = barStep * 0.66;
+
+      let gridSvg = '';
+      [-20, 0, 30, 60, 90, 120].forEach(val => {
+        const y = yScale(val).toFixed(1);
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${val === 0 ? '#102a2e' : '#cbd5e1'}" stroke-dasharray="${val === 0 ? '0' : '3,3'}" stroke-width="${val === 0 ? '1.3' : '1'}"/>
+                    <text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#476066" font-size="10">${val}%</text>`;
+      });
+
+      let barsSvg = '';
+      S7_MOM.forEach((v, i) => {
+        const mLabel = MONTHS_SHORT[i + 1];
+        const x = pad.left + i * barStep + (barStep - barW) / 2;
+        const y = v >= 0 ? yScale(v) : zeroY;
+        const h = Math.max(2, Math.abs(yScale(v) - zeroY));
+        const isSpike = i === 5;
+        const fill = isSpike ? '#e05a47' : (v >= 0 ? '#0d7377' : '#64748b');
+        barsSvg += `
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${fill}" class="cursor-pointer transition-opacity hover:opacity-80" data-idx="${i}"/>
+          ${isSpike ? `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="#e05a47" font-size="11" font-weight="700">+119.3%</text>` : ''}
+          ${i % 2 === 0 ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#476066" font-size="10">${mLabel}</text>` : ''}
+        `;
+      });
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart-svg w-full h-full">${gridSvg}${barsSvg}</svg>`;
+      const tip = attachChartTooltip(container);
+      container.querySelectorAll('rect[data-idx]').forEach(r => {
+        r.addEventListener('mousemove', (e) => {
+          const idx = Number(r.dataset.idx);
+          const v = S7_MOM[idx];
+          positionTooltip(container, tip, e.clientX, e.clientY, `
+            <div class="font-bold text-mintGlow">${MONTHS_18[idx + 1]}</div>
+            <div>MoM Cost Growth: <span class="font-bold ${v > 50 ? 'text-coralWarm' : 'text-white'}">${v > 0 ? '+' : ''}${v.toFixed(1)}%</span></div>
+          `);
+        });
+        r.addEventListener('mouseleave', () => tip.classList.add('opacity-0'));
+      });
+    }
+
+    // SLIDE 8 CHART: Market Share by Substance (% of Items)
+    const S8_SERIES = [
+      { key: 'tirz', label: 'Tirzepatide', color: '#0d7377', width: 3.5, active: true, data: [48.2, 50.3, 52.5, 54.7, 56.6, 54.3, 61.6, 60.7, 61.3, 61.8, 62.3, 63.4, 63.5, 63.8, 64.1, 64.7, 64.9, 65.2] },
+      { key: 'sema', label: 'Semaglutide', color: '#e05a47', width: 2.8, active: true, data: [36.4, 35.1, 33.8, 32.3, 31.1, 32.9, 27.6, 28.7, 28.3, 28.1, 27.9, 27.1, 27.5, 27.7, 27.4, 27.3, 27.3, 27.5] },
+      { key: 'dula', label: 'Dulaglutide', color: '#102a2e', width: 2.4, active: true, data: [14.5, 13.8, 13.1, 12.4, 11.7, 12.2, 10.2, 10.4, 10.1, 9.8, 9.5, 9.3, 8.8, 8.5, 8.2, 7.8, 7.5, 7.1] },
+      { key: 'other', label: 'Liraglutide & Exenatide', color: '#94a3b8', width: 1.8, active: true, data: [0.9, 0.8, 0.6, 0.6, 0.6, 0.6, 0.6, 0.2, 0.3, 0.3, 0.3, 0.2, 0.2, 0.2, 0.3, 0.2, 0.3, 0.2] }
+    ];
+
+    function initSlide8Chart() {
+      const legend = document.getElementById('s8-legend');
+      legend.innerHTML = S8_SERIES.map((s, idx) => `
+        <button onclick="toggleS8Series(${idx})" id="s8-leg-${idx}" class="px-2.5 py-1 rounded-lg border transition flex items-center gap-1.5 bg-clinicalWhite" style="border-color:${s.color}; color:#102a2e;">
+          <span class="w-2 h-2 rounded-full" style="background:${s.color};"></span>
+          <span>${s.label}</span>
+        </button>
+      `).join('');
+      renderSlide8Chart();
+    }
+
+    function toggleS8Series(idx) {
+      S8_SERIES[idx].active = !S8_SERIES[idx].active;
+      const btn = document.getElementById(`s8-leg-${idx}`);
+      btn.style.opacity = S8_SERIES[idx].active ? '1' : '0.4';
+      renderSlide8Chart();
+    }
+
+    function renderSlide8Chart() {
+      const container = document.getElementById('s8-chart-container');
+      const W = 640, H = 330;
+      const pad = { top: 24, right: 26, bottom: 40, left: 46 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const xScale = (i) => pad.left + (i / 17) * plotW;
+      const yScale = (v) => pad.top + plotH - (v / 72) * plotH;
+
+      let gridSvg = '';
+      [0, 15, 30, 45, 60, 70].forEach(val => {
+        const y = yScale(val).toFixed(1);
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+                    <text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#476066" font-size="10">${val}%</text>`;
+      });
+
+      let xLabels = '';
+      MONTHS_SHORT.forEach((m, i) => {
+        if (i % 2 === 0 || i === 17) {
+          xLabels += `<text x="${xScale(i).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#476066" font-size="10">${m}</text>`;
+        }
+      });
+
+      let linesSvg = '';
+      S8_SERIES.forEach(s => {
+        if (!s.active) return;
+        const pts = s.data.map((v, i) => `${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+        if (s.key === 'tirz') {
+          const area = `${xScale(0).toFixed(1)},${pad.top + plotH} ${pts} ${xScale(17).toFixed(1)},${pad.top + plotH}`;
+          linesSvg += `<polygon points="${area}" fill="#0d7377" fill-opacity="0.10"/>`;
+        }
+        linesSvg += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width}" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
+        s.data.forEach((v, i) => {
+          linesSvg += `<circle cx="${xScale(i).toFixed(1)}" cy="${yScale(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#ffffff" stroke-width="1.2"/>`;
+        });
+      });
+
+      const colW = plotW / 17;
+      let hoverRects = MONTHS_18.map((_, i) => `
+        <rect x="${(xScale(i) - colW / 2).toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${plotH}" fill="transparent" class="cursor-crosshair" data-idx="${i}"/>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="chart-svg w-full h-full">
+          ${gridSvg}
+          ${xLabels}
+          ${linesSvg}
+          <rect x="${xScale(17) - 148}" y="${yScale(65.2) + 10}" width="146" height="22" rx="6" fill="#0d7377"/>
+          <text x="${xScale(17) - 75}" y="${yScale(65.2) + 24}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Mounjaro: 65.2% Share</text>
+          <line id="s8-crosshair" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#102a2e" stroke-width="1" stroke-dasharray="2,2" opacity="0"/>
+          ${hoverRects}
+        </svg>
+      `;
+
+      const tip = attachChartTooltip(container);
+      const crosshair = container.querySelector('#s8-crosshair');
+      container.querySelectorAll('rect[data-idx]').forEach(r => {
+        r.addEventListener('mousemove', (e) => {
+          const idx = Number(r.dataset.idx);
+          crosshair.setAttribute('x1', xScale(idx));
+          crosshair.setAttribute('x2', xScale(idx));
+          crosshair.setAttribute('opacity', '0.6');
+          const rows = S8_SERIES.filter(s => s.active).map(s =>
+            `<div class="flex justify-between gap-4"><span>${s.label}:</span><span class="font-bold" style="color:${s.color === '#102a2e' ? '#99f6e4' : s.color}">${s.data[idx].toFixed(1)}%</span></div>`
+          ).join('');
+          positionTooltip(container, tip, e.clientX, e.clientY, `<div class="font-bold text-mintGlow mb-1">${MONTHS_18[idx]}</div>${rows}`);
+        });
+        r.addEventListener('mouseleave', () => {
+          tip.classList.add('opacity-0');
+          crosshair.setAttribute('opacity', '0');
+        });
+      });
+    }
+
+    // SLIDE 9 CHARTS: Synchronized with Evidence Tabs (1: Baseline, 2: 2.5mg, 3: All Doses)
+    const S9_MOUNJARO_TOTAL = [169, 183, 205, 215, 245, 204, 288, 280, 265, 296, 293, 275, 310, 311, 315, 342, 367, 343];
+    const S9_DOSE_25 = [32.1, 31.9, 34.6, 36.0, 38.4, 29.7, 38.2, 36.1, 32.8, 33.9, 34.2, 31.9, 36.1, 35.5, 36.0, 39.8, 42.8, 39.5];
+    const S9_ALL_DOSES = [
+      { label: '5.0mg', color: '#0d7377', data: [88, 95, 103, 105, 118, 100, 134, 130, 120, 134, 130, 120, 133, 132, 132, 142, 150, 139] },
+      { label: '7.5mg', color: '#2dd4bf', data: [27, 30, 35, 38, 44, 38, 55, 54, 52, 59, 58, 55, 61, 62, 62, 66, 71, 67] },
+      { label: '10.0mg', color: '#e05a47', data: [15, 18, 22, 24, 29, 24, 38, 39, 37, 43, 44, 42, 48, 49, 49, 54, 58, 55] },
+      { label: '2.5mg', color: '#102a2e', data: [32.1, 31.9, 34.6, 36.0, 38.4, 29.7, 38.2, 36.1, 32.8, 33.9, 34.2, 31.9, 36.1, 35.5, 36.0, 39.8, 42.8, 39.5] },
+      { label: '12.5/15mg', color: '#94a3b8', data: [4, 5, 6, 7, 8, 7, 11, 11, 12, 14, 15, 14, 17, 18, 19, 21, 24, 23] }
+    ];
+
+    function switchEvidenceTab(tabNum) {
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById(`ev-tab-${n}`);
+        const panel = document.getElementById(`ev-panel-${n}`);
+        if (n === tabNum) {
+          btn.className = n === 2
+            ? 'py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-slateBotanical text-mintGlow shadow-sm transition'
+            : 'py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-tealMed text-white shadow-sm transition';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-white text-slateBotanical hover:bg-tealMed/10 transition';
+          panel.classList.add('hidden');
+        }
+      });
+
+      const title = document.getElementById('s9-chart-title');
+      const badge = document.getElementById('s9-chart-badge');
+      if (tabNum === 1) {
+        title.textContent = 'Mounjaro Items vs Pre-Rollout Baseline (Mar–May 2025)';
+        badge.textContent = 'Upper Bound ~46%';
+        badge.className = 'font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-coralWarm/15 text-coralWarm';
+        renderSlide9Baseline();
+      } else if (tabNum === 2) {
+        title.textContent = 'Mounjaro Starting Dose (2.5mg) Items per Month';
+        badge.textContent = 'Welch t-test p = 0.019';
+        badge.className = 'font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-tealMed text-white';
+        renderSlide9StartingDose();
+      } else {
+        title.textContent = 'Mounjaro Monthly Items by Dose Strength (mg)';
+        badge.textContent = 'Dose Strengths';
+        badge.className = 'font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-slateBotanical text-mintGlow';
+        renderSlide9AllDoses();
+      }
+    }
+
+    function renderSlide9Baseline() {
+      const container = document.getElementById('s9-chart-container');
+      const W = 640, H = 330;
+      const pad = { top: 24, right: 24, bottom: 40, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const xScale = (i) => pad.left + (i / 17) * plotW;
+      const yScale = (v) => pad.top + plotH - ((v - 150) / (390 - 150)) * plotH;
+      const baseVal = 185.7;
+      const baseY = yScale(baseVal);
+
+      let gridSvg = '';
+      [175, 225, 275, 325, 375].forEach(v => {
+        const y = yScale(v).toFixed(1);
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+                    <text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#476066" font-size="10">${v}K</text>`;
+      });
+
+      const pts = S9_MOUNJARO_TOTAL.map((v, i) => `${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+      const excessPts = S9_MOUNJARO_TOTAL.slice(2).map((v, idx) => `${xScale(idx + 2).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+      const excessPoly = `${xScale(2).toFixed(1)},${baseY.toFixed(1)} ${excessPts} ${xScale(17).toFixed(1)},${baseY.toFixed(1)}`;
+
+      let xLabels = MONTHS_SHORT.map((m, i) => (i % 2 === 0 || i === 17)
+        ? `<text x="${xScale(i).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#476066" font-size="10">${m}</text>` : '').join('');
+
+      const colW = plotW / 17;
+      let dotsAndHover = S9_MOUNJARO_TOTAL.map((v, i) => `
+        <circle cx="${xScale(i).toFixed(1)}" cy="${yScale(v).toFixed(1)}" r="4" fill="#0d7377" stroke="#ffffff" stroke-width="1.5"/>
+        <rect x="${(xScale(i) - colW / 2).toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${plotH}" fill="transparent" class="cursor-crosshair" data-idx="${i}"/>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="chart-svg w-full h-full">
+          ${gridSvg}
+          ${xLabels}
+          <polygon points="${excessPoly}" fill="#e05a47" fill-opacity="0.16"/>
+          <line x1="${pad.left}" y1="${baseY.toFixed(1)}" x2="${W - pad.right}" y2="${baseY.toFixed(1)}" stroke="#102a2e" stroke-width="1.8" stroke-dasharray="6,4"/>
+          <text x="${pad.left + 8}" y="${(baseY - 7).toFixed(1)}" fill="#102a2e" font-size="10" font-weight="700">Pre-Rollout Baseline (Mar–May 2025)</text>
+          <polyline fill="none" stroke="#0d7377" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>
+          ${dotsAndHover}
+        </svg>
+      `;
+
+      const tip = attachChartTooltip(container);
+      container.querySelectorAll('rect[data-idx]').forEach(r => {
+        r.addEventListener('mousemove', (e) => {
+          const idx = Number(r.dataset.idx);
+          const v = S9_MOUNJARO_TOTAL[idx];
+          const excess = Math.max(0, v - baseVal);
+          const share = v > baseVal ? ((excess / v) * 100).toFixed(1) : '0.0';
+          positionTooltip(container, tip, e.clientX, e.clientY, `
+            <div class="font-bold text-mintGlow">${MONTHS_18[idx]}</div>
+            <div>Total Mounjaro: <span class="font-bold text-white">${v}K</span></div>
+            <div>Above Baseline: <span class="font-bold text-coralWarm">+${excess.toFixed(1)}K (~${share}%)</span></div>
+          `);
+        });
+        r.addEventListener('mouseleave', () => tip.classList.add('opacity-0'));
+      });
+    }
+
+    function renderSlide9StartingDose() {
+      const container = document.getElementById('s9-chart-container');
+      const W = 640, H = 330;
+      const pad = { top: 24, right: 24, bottom: 40, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const xScale = (i) => pad.left + (i / 17) * plotW;
+      const yScale = (v) => pad.top + plotH - ((v - 28) / (45 - 28)) * plotH;
+
+      let gridSvg = '';
+      [30, 33, 36, 39, 42, 45].forEach(v => {
+        const y = yScale(v).toFixed(1);
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+                    <text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#476066" font-size="10">${v}K</text>`;
+      });
+
+      const junX = xScale(3).toFixed(1);
+      const preMeanY = yScale(32.819).toFixed(1);
+      const postMeanY = yScale(36.043).toFixed(1);
+      const pts = S9_DOSE_25.map((v, i) => `${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+
+      let xLabels = MONTHS_SHORT.map((m, i) => (i % 2 === 0 || i === 17)
+        ? `<text x="${xScale(i).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#476066" font-size="10">${m}</text>` : '').join('');
+
+      const colW = plotW / 17;
+      let dotsAndHover = S9_DOSE_25.map((v, i) => `
+        <circle cx="${xScale(i).toFixed(1)}" cy="${yScale(v).toFixed(1)}" r="4.2" fill="${i < 3 ? '#102a2e' : '#0d7377'}" stroke="#ffffff" stroke-width="1.5"/>
+        <rect x="${(xScale(i) - colW / 2).toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${plotH}" fill="transparent" class="cursor-crosshair" data-idx="${i}"/>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="chart-svg w-full h-full">
+          ${gridSvg}
+          ${xLabels}
+          <line x1="${junX}" y1="${pad.top}" x2="${junX}" y2="${pad.top + plotH}" stroke="#e05a47" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <text x="${Number(junX) + 6}" y="${pad.top + 14}" fill="#e05a47" font-size="10" font-weight="700">June 2025: GP Rollout</text>
+          <line x1="${pad.left}" y1="${preMeanY}" x2="${junX}" y2="${preMeanY}" stroke="#102a2e" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="${junX}" y1="${postMeanY}" x2="${W - pad.right}" y2="${postMeanY}" stroke="#0d7377" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="${W - pad.right - 6}" y="${Number(postMeanY) - 6}" text-anchor="end" fill="#0d7377" font-size="10" font-weight="700">After: 36,043/mo (p = 0.019)</text>
+          <polyline fill="none" stroke="#0d7377" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>
+          ${dotsAndHover}
+        </svg>
+      `;
+
+      const tip = attachChartTooltip(container);
+      container.querySelectorAll('rect[data-idx]').forEach(r => {
+        r.addEventListener('mousemove', (e) => {
+          const idx = Number(r.dataset.idx);
+          const count = Math.round(S9_DOSE_25[idx] * 1000).toLocaleString();
+          positionTooltip(container, tip, e.clientX, e.clientY, `
+            <div class="font-bold text-mintGlow">${MONTHS_18[idx]}</div>
+            <div>2.5mg Items: <span class="font-bold text-white">${count}</span></div>
+          `);
+        });
+        r.addEventListener('mouseleave', () => tip.classList.add('opacity-0'));
+      });
+    }
+
+    function renderSlide9AllDoses() {
+      const container = document.getElementById('s9-chart-container');
+      const W = 640, H = 330;
+      const pad = { top: 28, right: 24, bottom: 40, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const xScale = (i) => pad.left + (i / 17) * plotW;
+      const yScale = (v) => pad.top + plotH - (v / 160) * plotH;
+
+      let gridSvg = '';
+      [0, 40, 80, 120, 160].forEach(v => {
+        const y = yScale(v).toFixed(1);
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+                    <text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#476066" font-size="10">${v}K</text>`;
+      });
+
+      let xLabels = MONTHS_SHORT.map((m, i) => (i % 2 === 0 || i === 17)
+        ? `<text x="${xScale(i).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#476066" font-size="10">${m}</text>` : '').join('');
+
+      let linesSvg = S9_ALL_DOSES.map(d => {
+        const pts = d.data.map((v, i) => `${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+        const circles = d.data.map((v, i) => `<circle cx="${xScale(i).toFixed(1)}" cy="${yScale(v).toFixed(1)}" r="3" fill="${d.color}"/>`).join('');
+        return `<polyline fill="none" stroke="${d.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>${circles}`;
+      }).join('');
+
+      let legendSvg = S9_ALL_DOSES.map((d, i) => `
+        <text x="${pad.left + i * 106}" y="16" fill="${d.color}" font-size="10" font-weight="700">● ${d.label}</text>
+      `).join('');
+
+      const colW = plotW / 17;
+      let hoverRects = MONTHS_18.map((_, i) => `
+        <rect x="${(xScale(i) - colW / 2).toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${plotH}" fill="transparent" class="cursor-crosshair" data-idx="${i}"/>
+      `).join('');
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart-svg w-full h-full">${gridSvg}${xLabels}${legendSvg}${linesSvg}${hoverRects}</svg>`;
+      const tip = attachChartTooltip(container);
+      container.querySelectorAll('rect[data-idx]').forEach(r => {
+        r.addEventListener('mousemove', (e) => {
+          const idx = Number(r.dataset.idx);
+          const rows = S9_ALL_DOSES.map(d => `<div class="flex justify-between gap-4"><span>${d.label}:</span><span class="font-bold">${d.data[idx]}K</span></div>`).join('');
+          positionTooltip(container, tip, e.clientX, e.clientY, `<div class="font-bold text-mintGlow mb-1">${MONTHS_18[idx]}</div>${rows}`);
+        });
+        r.addEventListener('mouseleave', () => tip.classList.add('opacity-0'));
+      });
+    }
+
+    // SLIDE 10 CHART: 12-Month Linear Cost Forecast (£1.03B -> £1.30B)
+    const S10_MONTHS = [
+      'Sep 25', 'Oct 25', 'Nov 25', 'Dec 25', 'Jan 26', 'Feb 26',
+      'Mar 26', 'Apr 26', 'May 26', 'Jun 26', 'Jul 26', 'Aug 26',
+      'Sep 26', 'Oct 26', 'Nov 26', 'Dec 26', 'Jan 27', 'Feb 27',
+      'Mar 27', 'Apr 27', 'May 27', 'Jun 27', 'Jul 27', 'Aug 27'
+    ];
+    const S10_ACTUALS = [80.5, 79.1, 74.8, 83.4, 82.6, 76.7, 86.7, 86.9, 87.9, 95.0, 102.2, 98.0];
+    const S10_FORECAST = [99.6, 101.2, 102.8, 104.4, 106.0, 107.6, 109.2, 110.8, 112.4, 114.0, 115.6, 117.2];
+
+    function renderSlide10Chart() {
+      const container = document.getElementById('s10-chart-container');
+      const W = 640, H = 330;
+      const pad = { top: 26, right: 26, bottom: 42, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const xScale = (i) => pad.left + (i / 23) * plotW;
+      const yScale = (v) => pad.top + plotH - ((v - 65) / (130 - 65)) * plotH;
+
+      let gridSvg = '';
+      [70, 85, 100, 115, 130].forEach(v => {
+        const y = yScale(v).toFixed(1);
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+                    <text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#476066" font-size="10">£${v}M</text>`;
+      });
+
+      let xLabels = S10_MONTHS.map((m, i) => (i % 3 === 0 || i === 23)
+        ? `<text x="${xScale(i).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#476066" font-size="10">${m}</text>` : '').join('');
+
+      const actPts = S10_ACTUALS.map((v, i) => `${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join(' ');
+      const forePts = [`${xScale(11).toFixed(1)},${yScale(S10_ACTUALS[11]).toFixed(1)}`]
+        .concat(S10_FORECAST.map((v, i) => `${xScale(i + 12).toFixed(1)},${yScale(v).toFixed(1)}`)).join(' ');
+
+      const upperBand = [`${xScale(11).toFixed(1)},${yScale(S10_ACTUALS[11]).toFixed(1)}`]
+        .concat(S10_FORECAST.map((v, i) => `${xScale(i + 12).toFixed(1)},${yScale(v + 2.5 + i * 0.45).toFixed(1)}`));
+      const lowerBand = S10_FORECAST.map((v, i) => `${xScale(i + 12).toFixed(1)},${yScale(v - 2.5 - i * 0.45).toFixed(1)}`).reverse();
+      const bandPoly = upperBand.concat(lowerBand).join(' ');
+
+      const splitX = xScale(11.5).toFixed(1);
+      const colW = plotW / 23;
+
+      let dotsAndHover = S10_MONTHS.map((_, i) => {
+        const isFore = i >= 12;
+        const val = isFore ? S10_FORECAST[i - 12] : S10_ACTUALS[i];
+        return `
+          <circle cx="${xScale(i).toFixed(1)}" cy="${yScale(val).toFixed(1)}" r="3.6" fill="${isFore ? '#e05a47' : '#0d7377'}" stroke="#ffffff" stroke-width="1.3"/>
+          <rect x="${(xScale(i) - colW / 2).toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${plotH}" fill="transparent" class="cursor-crosshair" data-idx="${i}"/>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="chart-svg w-full h-full">
+          ${gridSvg}
+          ${xLabels}
+          <polygon points="${bandPoly}" fill="#e05a47" fill-opacity="0.14"/>
+          <line x1="${splitX}" y1="${pad.top}" x2="${splitX}" y2="${pad.top + plotH}" stroke="#102a2e" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <text x="${Number(splitX) - 8}" y="${pad.top + 14}" text-anchor="end" fill="#0d7377" font-size="10" font-weight="700">Last 12m: £1.03B</text>
+          <text x="${Number(splitX) + 8}" y="${pad.top + 14}" text-anchor="start" fill="#e05a47" font-size="10" font-weight="700">Next 12m: £1.30B (+26%)</text>
+          <polyline fill="none" stroke="#0d7377" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${actPts}"/>
+          <polyline fill="none" stroke="#e05a47" stroke-width="3" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" points="${forePts}"/>
+          ${dotsAndHover}
+        </svg>
+      `;
+
+      const tip = attachChartTooltip(container);
+      container.querySelectorAll('rect[data-idx]').forEach(r => {
+        r.addEventListener('mousemove', (e) => {
+          const idx = Number(r.dataset.idx);
+          const isFore = idx >= 12;
+          const val = isFore ? S10_FORECAST[idx - 12] : S10_ACTUALS[idx];
+          positionTooltip(container, tip, e.clientX, e.clientY, `
+            <div class="font-bold text-mintGlow">${S10_MONTHS[idx]}</div>
+            <div>${isFore ? 'Forecast Spend' : 'Actual Spend'}: <span class="font-bold ${isFore ? 'text-coralWarm' : 'text-white'}">£${val.toFixed(1)}M</span></div>
+            <div class="text-slate-300 text-[11px]">${isFore ? 'Linear trend: +£1.6M/mo' : 'Post-hike actual'}</div>
+          `);
+        });
+        r.addEventListener('mouseleave', () => tip.classList.add('opacity-0'));
+      });
+    }
+
+    // SLIDE 11 CHART: GLP-1 Interventional Trials Started per Year (2016–2026)
+    const S11_TRIALS = [
+      { year: '2016', count: 84 },
+      { year: '2017', count: 68 },
+      { year: '2018', count: 50 },
+      { year: '2019', count: 76 },
+      { year: '2020', count: 54 },
+      { year: '2021', count: 77 },
+      { year: '2022', count: 83 },
+      { year: '2023', count: 122 },
+      { year: '2024', count: 164 },
+      { year: '2025', count: 194 },
+      { year: '2026', count: 286 }
+    ];
+
+    function renderSlide11Chart() {
+      const container = document.getElementById('s11-chart-container');
+      const W = 560, H = 330;
+      const pad = { top: 28, right: 20, bottom: 40, left: 46 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const yScale = (v) => pad.top + plotH - (v / 320) * plotH;
+      const step = plotW / S11_TRIALS.length;
+      const barW = step * 0.64;
+
+      let gridSvg = '';
+      [0, 75, 150, 225, 300].forEach(v => {
+        const y = yScale(v).toFixed(1);
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" stroke-width="1"/>
+                    <text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#476066" font-size="10">${v}</text>`;
+      });
+
+      let barsSvg = S11_TRIALS.map((d, i) => {
+        const x = pad.left + i * step + (step - barW) / 2;
+        const y = yScale(d.count);
+        const h = pad.top + plotH - y;
+        const is2026 = d.year === '2026';
+        const isGrowth = Number(d.year) >= 2023 && !is2026;
+        const fill = is2026 ? '#e05a47' : (isGrowth ? '#0d7377' : '#64979b');
+        return `
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="${fill}" class="cursor-pointer transition-opacity hover:opacity-80" data-idx="${i}"/>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="${is2026 ? '#e05a47' : '#102a2e'}" font-size="10" font-weight="700">${d.count}</text>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#476066" font-size="10" font-weight="${is2026 ? '700' : '400'}">${d.year}</text>
+        `;
+      }).join('');
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart-svg w-full h-full">${gridSvg}${barsSvg}</svg>`;
+      const tip = attachChartTooltip(container);
+      container.querySelectorAll('rect[data-idx]').forEach(r => {
+        r.addEventListener('mousemove', (e) => {
+          const idx = Number(r.dataset.idx);
+          const item = S11_TRIALS[idx];
+          positionTooltip(container, tip, e.clientX, e.clientY, `
+            <div class="font-bold text-mintGlow">Year ${item.year}</div>
+            <div>Trials Started: <span class="font-bold text-white">${item.count}</span></div>
+          `);
+        });
+        r.addEventListener('mouseleave', () => tip.classList.add('opacity-0'));
+      });
+    }
+
+    // Initialize all native SVG charts on page load
+    renderSlide7Combined();
+    initSlide8Chart();
+    renderSlide9Baseline();
+    renderSlide10Chart();
+    renderSlide11Chart();
+
+    // Slide 14 Repository Copy & Open Helpers
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('opacity-0');
+      setTimeout(() => box.classList.add('opacity-0'), 2200);
+    }
+
+    function copyRepoUrl() {
+      const text = document.getElementById('repo-url-text').textContent.trim();
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Repository link copied!');
+    }
+
+    function openRepoUrl() {
+      let url = document.getElementById('repo-url-text').textContent.trim();
+      if (!url.startsWith('http')) url = 'https://' + url;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  </script>
+</body>
+</html>
