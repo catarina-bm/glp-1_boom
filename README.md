@@ -2,7 +2,8 @@
 
 Business analytics capstone project (Ironhack Data Analytics Bootcamp) analysing the growth and cost of GLP-1 drugs in NHS primary care in England, using real, open NHS prescribing data, plus the clinical trials pipeline of new GLP-1 drugs.
 
-**Dashboard:** [Tableau Public](LINK_TO_BE_ADDED)
+- **Live dashboard (Streamlit):** https://glp1-boom.streamlit.app
+- **Presentation:** https://sites.google.com/view/glp1-boom/full-page-embed
 
 ---
 
@@ -106,13 +107,13 @@ Many prescriptions are written with the substance name instead of a brand. A bra
 
 ## Approach
 
-This project follows the Business Analytics track, adapted (with instructor approval) so that the main analysis is done in Python instead of a SQL database.
+This project follows the Business Analytics track, and the main analysis is done in Python.
 
 1. **Data collection:** download GLP-1 prescriptions from the NHS API and clinical trials from the ClinicalTrials.gov API.
 2. **Cleaning and validation:** data types, missing values, duplicates, inconsistent names, brand and indication assignment.
 3. **Exploratory analysis:** growth trends, market share by molecule, regional patterns.
 4. **Analysis:** obesity rollout (baseline estimate and hypothesis test on starting doses), 12-month cost forecast, clinical trials pipeline.
-5. **Dashboard:** interactive Tableau dashboard of the NHS market.
+5. **Dashboard:** an interactive Streamlit web app of the NHS market, with filters by period, region, ICB, substance and brand.
 6. **Recommendations:** 4 evidence-based business recommendations.
 
 **Level of analysis:** the main analysis (growth, market share, regional comparison) is done by **active substance** (`bnf_chemical_substance`), because every row has a substance, so the data is complete and consistent. The **indication** (diabetes vs. obesity) is used as a secondary insight only, where it can be identified from the brand or product form, and the share of items with an "Unclear" indication is always reported.
@@ -124,7 +125,9 @@ This project follows the Business Analytics track, adapted (with instructor appr
 | `01_data_collection_and_cleaning.ipynb` | Downloads GLP-1 prescriptions from the NHS API, cleans them, assigns brand and indication |
 | `02_analysis.ipynb` | Growth, indication, market share, regions, obesity rollout (baseline + t-test), cost forecast |
 | `03_clinicaltrials_analysis.ipynb` | Downloads and analyses GLP-1 clinical trials from ClinicalTrials.gov |
-| `04_dashboard_data.ipynb` | Creates the small summary files used in the Tableau dashboard |
+| `04_dashboard_data.ipynb` | Creates the small summary files used in the Streamlit dashboard |
+
+**Streamlit app:** `app/streamlit_app.py` shows the KPIs (items, cost, growth, 12-month forecast), monthly items and cost, market share by substance, items by indication, the top 10 ICBs by cost and the cost forecast. The substance and brand filters limit each other, so only combinations that exist can be selected. The forecast always covers all of England.
 
 ---
 
@@ -138,9 +141,13 @@ glp-1_boom/
 │   └── clean/          # cleaned data and dashboard summary files
 │
 ├── notebooks/          # Jupyter notebooks 01–04
+├── app/
+│   ├── streamlit_app.py   # Streamlit dashboard
+│   └── requirements.txt   # packages for Streamlit Community Cloud
+├── .streamlit/
+│   └── config.toml        # dashboard theme (colours)
 ├── figures/            # charts used in the presentation
 ├── slides/             # final presentation
-├── dashboard/          # Tableau dashboard
 ├── src/                # helper code
 │
 ├── README.md
@@ -166,6 +173,9 @@ uv sync
 
 # 3. Open Jupyter
 uv run jupyter lab
+
+# 4. Run the dashboard locally (opens at http://localhost:8501)
+uv run streamlit run app/streamlit_app.py
 ```
 
 ---
@@ -177,10 +187,10 @@ The raw data and the large clean file are not stored on GitHub because of their 
 1. `01_data_collection_and_cleaning.ipynb` downloads the GLP-1 prescriptions (March 2025 – August 2026) to `data/raw/epd_glp1_2025_2026.csv` (skipped if the file already exists; the first download takes a few minutes), cleans them and saves `data/clean/glp1_clean.csv`.
 2. `02_analysis.ipynb` runs the main analysis.
 3. `03_clinicaltrials_analysis.ipynb` downloads the trials to `data/raw/clinical_trials_glp1.csv` (skipped if it already exists) and analyses the pipeline.
-4. `04_dashboard_data.ipynb` creates `data/clean/glp1_dashboard.csv` and `data/clean/glp1_cost_forecast.csv` for Tableau. These two small files are on GitHub.
+4. `04_dashboard_data.ipynb` creates `data/clean/glp1_dashboard.csv` and `data/clean/glp1_cost_forecast.csv` for the dashboard. These two small files are on GitHub, so the Streamlit app runs without running the other notebooks first.
 
 ---
 
 ## Author
 
-Catarina Braga Macedo - Data Analyst  – Ironhack Data Analytics Bootcamp, December 2026
+Catarina Braga Macedo – Data Analyst, December 2026
