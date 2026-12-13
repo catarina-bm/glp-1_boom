@@ -1,4 +1,4 @@
-# The GLP-1 Boom: interactive dashboard (Streamlit version of the Tableau dashboard)
+# The GLP-1 Boom: interactive dashboard (Streamlit)
 # Run from the project folder with:  uv run streamlit run app/streamlit_app.py
 
 from pathlib import Path
